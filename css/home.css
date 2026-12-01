@@ -197,3 +197,4 @@ a.rev-src:hover span{text-decoration:underline}
 .ep.previewing .play{opacity:0}
 /* Track record cards without the agent block */
 .tr-copy{padding-bottom:20px}
+.lobby h1.lobby-line{gap:0}
