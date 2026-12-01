@@ -165,3 +165,35 @@
 .tr-agent img{object-position:50% 50%}
 /* Team photos are pre-cropped: no per-photo zoom, keep the head in frame */
 .team-full .ag img{--z:1!important;transform-origin:50% 30%!important;object-position:50% 20%!important}
+
+/* ---- Dec 2026 feedback ---- */
+/* Hero: one small line, so the film and the concierge menu lead */
+.lobby h1.lobby-line{font-size:clamp(18px,1.7vw,24px);line-height:1.35;letter-spacing:.01em;font-weight:900;max-width:22em;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .2em}
+.lobby-line em{font-style:normal;font-weight:400;color:#efe7da}
+.lobby-line>span{color:var(--gold)}
+.lobby-copy.lobby-copy-min{bottom:13vh}
+@media(max-width:900px){.lobby h1.lobby-line{font-size:17px}.lobby-copy.lobby-copy-min{margin-top:46vh}}
+/* Octa: small Sample tag */
+.octa-total small.octa-sample{display:inline-block;margin-top:10px;padding:3px 8px;border:1px solid rgba(255,255,255,.35);font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#ffffffb3}
+/* Follow / subscribe links */
+.follow-link{display:inline-flex;align-items:center;gap:8px;font-weight:900;color:var(--ink);border-bottom:2px solid var(--gold);padding-bottom:2px}
+.follow-link:hover{color:var(--gold-ink)}
+/* Google-style review cards */
+.rev-card.g{display:flex;flex-direction:column;gap:10px;flex:0 0 min(340px,82%);min-height:0;padding:20px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.rev-card.g header{display:flex;align-items:center;gap:12px}
+.rev-av{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#6B4E3D;color:#fff;font-weight:700;font-size:17px;flex:none}
+.rev-card.g header b{display:block;font-size:15px}
+.rev-card.g header small{display:block;font-size:12.5px;color:var(--mute)}
+.rev-stars{margin:0;color:#F5B400;font-size:18px;letter-spacing:2px;line-height:1}
+.rev-card.g .rev-text{margin:0;font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.rev-more{font-size:13.5px;color:var(--mute);text-decoration:underline}
+.rev-src{display:flex;align-items:center;gap:10px;margin:auto 0 0;padding-top:12px;font-size:14px;color:#1a73e8;font-weight:700}
+.rev-src small{display:block;font-size:11.5px;color:var(--mute);font-weight:400}
+.rev-src.plain{color:var(--ink)}
+.rev-src .g-logo{width:26px;height:26px;flex:none}
+a.rev-src:hover span{text-decoration:underline}
+/* YouTube hover preview (desktop) */
+.ep .th iframe.ep-prev{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;z-index:2;background:#000}
+.ep.previewing .play{opacity:0}
+/* Track record cards without the agent block */
+.tr-copy{padding-bottom:20px}

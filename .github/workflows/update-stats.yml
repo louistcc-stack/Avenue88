@@ -31,8 +31,8 @@ jobs:
 
       - name: Commit the CEA data files if they changed
         run: |
-          git add -- data/stats.json data/cea_transactions.json
-          if git diff --cached --quiet -- data/stats.json data/cea_transactions.json; then
+          git add -- data/stats.json
+          if git diff --cached --quiet -- data/stats.json; then
             echo "No change in the CEA data files; skipping commit."
             exit 0
           fi

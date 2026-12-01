@@ -1,5 +1,0 @@
-{
- "example": false,
- "note": "Featured deals from the team spreadsheet (scripts/transactions_csv_to_json.py). Empty until the team sends it; the CEA records in data/cea_transactions.json still show.",
- "transactions": []
-}

@@ -497,3 +497,12 @@ footer .legal{flex:1 1 420px;max-width:640px;margin:0;text-align:right;line-heig
 .tx-card.has-photo>.tx-hl{justify-self:start}
 .tx-more-wrap{grid-column:1/-1;display:flex;justify-content:center;margin-top:8px}
 .tx-more{min-width:240px}
+/* Sell page: six services */
+.sell-grid.sell-grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.sell-grid-6 .sell-tile{background:var(--card);border:1px solid var(--line);padding:24px 22px;box-shadow:0 10px 28px rgba(60,40,10,.05)}
+.sell-grid-6 .sell-tile h3{margin:14px 0 6px;font-size:20px}
+.sell-grid-6 .sell-tile p{margin:0;color:var(--mute);font-size:15px}
+.sell-ico{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;color:var(--gold-ink)}
+.sell-ico svg{width:24px;height:24px}
+@media(max-width:900px){.sell-grid.sell-grid-6{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.sell-grid.sell-grid-6{grid-template-columns:1fr}}

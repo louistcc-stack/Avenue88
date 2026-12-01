@@ -57,3 +57,41 @@ if(form){
 const demo=document.querySelector('.octa-demo');
 if(demo)RM?demo.classList.add('in'):seen(demo,()=>demo.classList.add('in'),.5);
 })();
+
+/* 4. Octa demo: the shape and score move between sample launches */
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const demo=document.querySelector('.octa-demo');if(!demo||RM)return;
+const shape=demo.querySelector('.oc-shape'),num=demo.querySelector('.octa-total b');if(!shape||!num)return;
+const SETS=[[86,76,82,70,78,64,90,78],[80,94,72,90,98,76,80,82],[60,72,80,58,76,70,82,70],[92,86,94,80,90,88,84,90]];
+const pt=(i,v)=>{const a=-Math.PI/2+i*Math.PI/4,r=78*v/100;return (110+r*Math.cos(a)).toFixed(1)+','+(110+r*Math.sin(a)).toFixed(1)};
+let cur=SETS[0].slice(),k=0,timer=0,raf=0;
+function draw(v){shape.setAttribute('points',v.map((x,i)=>pt(i,x)).join(' '));num.textContent=Math.round(v.reduce((a,b)=>a+b,0)/8)}
+function go(){
+ k=(k+1)%SETS.length;const from=cur.slice(),to=SETS[k],t0=performance.now(),D=1400;
+ (function f(t){const p=Math.min(1,(t-t0)/D),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;cur=from.map((x,i)=>x+(to[i]-x)*e);draw(cur);if(p<1)raf=requestAnimationFrame(f)})(t0);
+}
+const io=new IntersectionObserver(es=>{const on=es[0].isIntersecting;clearInterval(timer);if(on)timer=setInterval(()=>{if(!document.hidden)go()},3400)},{threshold:.4});
+setTimeout(()=>io.observe(demo),1300); /* after the grow-in */
+})();
+
+/* 5. YouTube cards: muted preview on hover, desktop only */
+(()=>{
+const row=document.getElementById('watch-row');
+if(!row||!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+let wait=0,live=null;
+const stop=()=>{clearTimeout(wait);if(live){live.querySelector('.ep-prev')?.remove();live.classList.remove('previewing');live=null}};
+row.addEventListener('mouseover',e=>{
+ const card=e.target.closest('a.ep');if(!card||card===live)return;
+ stop();
+ const id=(card.href.match(/[?&]v=([A-Za-z0-9_-]{6,20})/)||[])[1];if(!id)return;
+ wait=setTimeout(()=>{
+  const th=card.querySelector('.th');if(!th)return;
+  const f=document.createElement('iframe');
+  f.className='ep-prev';f.title='';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.allow='autoplay; encrypted-media';
+  f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&loop=1&playlist='+id;
+  th.append(f);live=card;card.classList.add('previewing');
+ },450);
+});
+row.addEventListener('mouseout',e=>{const card=e.target.closest('a.ep');if(card&&!card.contains(e.relatedTarget)){clearTimeout(wait);if(card===live)stop()}});
+})();
