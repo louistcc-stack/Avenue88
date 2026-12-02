@@ -1,3 +1,23 @@
+/* Phone check: Singapore mobiles are 8 digits starting with 8 or 9 (+65 optional). Overseas numbers must start with + and the country code. */
+function a88Phone(raw){
+ const s=String(raw||'').trim();if(!s)return{ok:false,msg:'Please add your mobile number.'};
+ if(/[^\d\s+().-]/.test(s))return{ok:false,msg:'Please use digits only for your mobile number.'};
+ let d=s.replace(/[^\d+]/g,'');
+ if(d.startsWith('+')&&!d.startsWith('+65')){const n=d.slice(1).replace(/\D/g,'');
+  return n.length>=8&&n.length<=15?{ok:true,num:'+'+n}:{ok:false,msg:'That overseas number looks incomplete. Please include the country code, e.g. +60 12 345 6789.'}}
+ d=d.replace(/^\+?65(?=\d{8}$)/,'').replace(/\D/g,'');
+ if(d.length<8)return{ok:false,msg:'Your number looks short: Singapore mobile numbers have 8 digits, and you\'ve typed '+d.length+'.'};
+ if(d.length>8)return{ok:false,msg:'Your number looks too long: Singapore mobile numbers have 8 digits. For an overseas number, start with + and the country code.'};
+ if(!/^[89]/.test(d))return{ok:false,msg:'Singapore mobile numbers start with 8 or 9. Please check the first digit.'};
+ return{ok:true,num:'+65 '+d.slice(0,4)+' '+d.slice(4)};
+}
+window.a88Phone=a88Phone;
+/* Instant feedback when leaving a phone field */
+document.addEventListener('focusout',e=>{const el=e.target;if(!(el instanceof HTMLInputElement)||el.type!=='tel')return;
+ let m=el.parentElement.querySelector('.tel-msg');if(!m){m=document.createElement('p');m.className='tel-msg';m.setAttribute('aria-live','polite');el.insertAdjacentElement('afterend',m)}
+ if(!el.value.trim()){m.textContent='';m.className='tel-msg';return}
+ const r=a88Phone(el.value);m.textContent=r.ok?'✓ '+r.num:r.msg;m.className='tel-msg '+(r.ok?'ok':'bad');el.setAttribute('aria-invalid',r.ok?'false':'true');
+});
 
 const A88_NAV=[
  {label:'About',page:'about.html',also:['transactions.html']},
@@ -119,11 +139,12 @@ const A88_LABELS={goal:'Goal',name:'Name',phone:'Mobile',email:'Email',hdbType:'
 document.querySelectorAll('form.a88-lead').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
  const d=new FormData(f),note=f.querySelector('.form-note');const say=(t,c)=>{note.hidden=false;note.textContent=t;note.style.color=c};
  const name=(d.get('name')||'').trim(),phone=(d.get('phone')||'').trim();
- if(!name||!/^[+\d][\d\s-]{6,}$/.test(phone)){say('Please add your name and a valid mobile number.','#b42318');return}
+ if(!name){say('Please add your name.','#b42318');return}
+ const ph=a88Phone(phone);if(!ph.ok){const tm=f.querySelector('.tel-msg.bad');if(tm&&tm.textContent===ph.msg){note.hidden=true;f.elements.phone.focus()}else say(ph.msg,'#b42318');return}
  if(!d.get('consent')){say('Please tick the consent box so we can contact you.','#b42318');return}
  if(d.get('_honey'))return;
  const fields={};for(const k in A88_LABELS){const v=(d.get(k)||'').toString().trim();if(v)fields[A88_LABELS[k]]=k==='goal'?(v==='sell'?"What's my home worth?":'Planning an HDB upgrade'):v}
- fields['Form']=f.dataset.form||(f.id==='valuation'?'Hero lead form':'Enquiry form');fields['Page']=location.pathname;
+ fields['Mobile']=ph.num;fields['Form']=f.dataset.form||(f.id==='valuation'?'Hero lead form':'Enquiry form');fields['Page']=location.pathname;
  const msg='Hi Avenue 88!\n'+Object.entries(fields).map(([k,v])=>k+': '+v).join('\n');
  window.open('https://wa.me/'+A88_WA+'?text='+encodeURIComponent(msg),'_blank');
  const body=Object.assign({_subject:f.dataset.subject||'New Avenue 88 website lead',_template:'table',_captcha:'false',_honey:''},fields);

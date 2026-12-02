@@ -1,0 +1,46 @@
+name: Update HDB resale prices
+
+on:
+  schedule:
+    # Monday 03:00 UTC, after the CEA stats job
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/update_hdb_resale.py
+      - .github/workflows/update-hdb-resale.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-hdb-resale
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build data/hdb-resale from data.gov.sg
+        run: python3 scripts/update_hdb_resale.py
+
+      - name: Commit the HDB resale files if they changed
+        run: |
+          git add -- data/hdb-resale
+          if git diff --cached --quiet -- data/hdb-resale; then
+            echo "No change in the HDB resale data; skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update HDB resale prices"
+          git push origin HEAD
