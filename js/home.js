@@ -1,7 +1,7 @@
 (function(){
  const opt={cache:'no-cache'};
  function json(url){return fetch(url,opt).then(function(r){if(!r.ok)throw 0;return r.json()})}
- function text(el,value){if(el)el.textContent=value}
+ function text(el,value){if(el){el.textContent=value;el.a88Final=value}}
  function fmt(n){return Number(n).toLocaleString('en-SG')}
  json('data/stats.json').then(function(d){
   const team=d.team||{};
@@ -12,7 +12,7 @@
   const b=document.getElementById('stat-google');
   const label=document.getElementById('stat-google-label');
   const link=document.getElementById('stat-google-link');
-  if(b&&typeof g.rating==='number')b.innerHTML=g.rating.toFixed(1)+'<i>★</i>';
+  if(b&&typeof g.rating==='number'){b.innerHTML=g.rating.toFixed(1)+'<i>★</i>';b.a88Final=g.rating.toFixed(1)}
   if(label)label.textContent='Positive reviews from our clients';
   if(link&&g.url)link.href=g.url;
  }).catch(function(){});
@@ -121,14 +121,15 @@
  const trackHost=document.getElementById('track-row');
  if(trackHost&&Array.isArray(window.A88_TRACK)){
   trackHost.innerHTML=window.A88_TRACK.map(function(card){
-   const photo=card.photo?'<img src="'+esc(card.photo)+'" alt="">':'<div class="tr-ph" aria-hidden="true"></div>';
+   const photo=card.photo?'<img src="'+esc(card.photo)+'" alt="'+esc(card.project)+'" loading="lazy" style="object-position:'+esc(card.focus||'50% 50%')+'">':'<div class="tr-ph" aria-hidden="true"></div>';
    const sample=card.sample?'<span class="tr-sample">Sample, photo coming</span>':'';
    return '<article class="tr-card">'
     +'<div class="tr-photo">'+photo+sample+'<div class="tr-shade"></div>'
-    +'<div class="tr-copy"><p class="tr-sold">Sold</p><p class="tr-badge">'+esc(card.soldLine)+'</p>'
-    +'<h3>'+esc(card.project)+'</h3><p class="tr-place">'+esc(card.place)+'</p>'
-    +'<div class="tr-agent"><img src="'+esc(card.headshot)+'" alt=""><span><b>'+esc(card.agent)+'</b><small>CEA '+esc(card.cea)+'</small></span></div>'
-    +'<img class="tr-logo" src="img/logo-avenue88.png" alt="Avenue 88"></div></div></article>';
+    +'<div class="tr-head"><p class="tr-sold">Sold</p><p class="tr-badge">'+esc(card.soldLine)+'</p></div>'
+    +'<div class="tr-copy"><h3>'+esc(card.project)+'</h3>'
+    +(card.details?'<p class="tr-place">'+esc(card.details)+'</p>':'')
+    +(card.highlight?'<p class="tr-hl">'+esc(card.highlight)+'</p>':'')
+    +'</div></div></article>';
   }).join('');
  }
  const revTrack=document.getElementById('rev-track');
@@ -139,8 +140,19 @@
    revTrack.innerHTML='<article class="rev-card"><p>We only show reviews already on file. Read them on Google.</p><a href="https://www.google.com/maps/place/Avenue+88/@1.3497916,103.8492158,17z" target="_blank" rel="noopener">Open our Google reviews</a></article>';
    return;
   }
+  const G='<svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.2C12.5 13.7 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.2-13.4-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
   revTrack.innerHTML=list.map(function(r){
-   return '<article class="rev-card"><p>'+esc(r.text)+'</p><footer><b>'+esc(r.who||'A client')+'</b><span>'+esc(r.about||'')+'</span><small>'+esc(r.source||'')+'</small></footer></article>';
+   const isG=/^https:\/\/(www\.)?(google\.[a-z.]+|maps\.app\.goo\.gl|g\.co)\//.test(r.url||'');
+   const name=r.who||'A client';
+   const n=typeof r.rating==='number'?Math.max(0,Math.min(5,Math.round(r.rating))):0;
+   const stars=n?'<p class="rev-stars" aria-label="'+n+' out of 5 stars">'+'★'.repeat(n)+'</p>':'';
+   const src=isG?'<a class="rev-src" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+G+'<span><small>Posted on</small>Google</span></a>'
+     :'<p class="rev-src plain"><span><small>Posted on</small>'+esc((r.source||'').replace(/^Published on (the )?/i,'')||'Avenue 88')+'</span></p>';
+   return '<article class="rev-card g">'
+    +'<header><span class="rev-av" aria-hidden="true">'+esc(name.trim().charAt(0).toUpperCase())+'</span><span><b>'+esc(name)+'</b>'+(r.date?'<small>'+esc(r.date)+'</small>':'')+'</span></header>'
+    +stars+'<p class="rev-text">'+esc(r.text)+'</p>'
+    +(isG?'<a class="rev-more" href="'+esc(r.url)+'" target="_blank" rel="noopener">Read more</a>':'')
+    +src+'</article>';
   }).join('');
   const prev=document.getElementById('rev-prev'),next=document.getElementById('rev-next');
   function step(dir){revTrack.scrollBy({left:dir*(revTrack.clientWidth*0.86),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
