@@ -1,6 +1,87 @@
 {
-  "note": "Only quotes already published by the client. Do not add paraphrases. Leave reviews empty rather than inventing one.",
+  "note": "Only quotes already published by the client, copied word for word. 'partial': true means Google cut the text off; replace with the full text when available. Do not add paraphrases.",
   "reviews": [
+    {
+      "who": "evon evon ng",
+      "rating": 5,
+      "about": "Louis Tay",
+      "url": "https://www.google.com/maps/place/Avenue+88/@1.3497916,103.8492158,17z/data=!4m8!3m7!1s0x31da1747cfccf013:0x3405354d82901174!8m2!3d1.3497916!4d103.8492158!9m1!1b1!16s%2Fg%2F11lf_5xwpd",
+      "text": "I’m truly grateful to Louis for assisting us in selling our HDB and upgrading to a private property. He is a very detailed and professional agent who clearly knows his work. Throughout the process, Louis was patient and transparent, always giving us different options to consider based on our needs and financial comfort, instead of pushing us towards a new launch like many other agents do. We felt supported and well informed every step of the way. Thank you, Louis, for your dedication and genuine care!"
+    },
+    {
+      "who": "Ooi Eric",
+      "rating": 5,
+      "about": "Brent",
+      "url": "https://www.google.com/maps/place/Avenue+88/@1.3497916,103.8492158,17z/data=!4m8!3m7!1s0x31da1747cfccf013:0x3405354d82901174!8m2!3d1.3497916!4d103.8492158!9m1!1b1!16s%2Fg%2F11lf_5xwpd",
+      "text": "Working with Brent to find my first home was an amazing experience. As a first-time buyer, I had a lot of questions and uncertainties, but Brent was incredibly patient and thorough—he took the time to explain every detail clearly and made sure I felt confident at every step. What impressed me most was how he respected my budget and still managed to find a place that checked all the boxes. His professionalism, responsiveness, and genuine care made the whole process smooth and enjoyable. I’m so grateful for his help and couldn’t be happier with my new home. Highly recommend Brent to anyone looking for a trustworthy and dedicated agent!"
+    },
+    {
+      "who": "Nanxi Su",
+      "rating": 5,
+      "about": "Jason Ang",
+      "url": "https://www.google.com/maps/place/Avenue+88/@1.3497916,103.8492158,17z/data=!4m8!3m7!1s0x31da1747cfccf013:0x3405354d82901174!8m2!3d1.3497916!4d103.8492158!9m1!1b1!16s%2Fg%2F11lf_5xwpd",
+      "text": "I had a great experience working with Jason throughout my home-buying journey. He was professional, responsive and patient, and always took the time to understand what I was looking for. Jason gave me honest and practical advice, helped me evaluate different options, and was always quick to respond whenever I had questions. His professionalism and attention to detail made the whole process smooth and stress-free. I really appreciate his support and dedication, and would definitely recommend Jason to anyone looking for a reliable and trustworthy property agent."
+    },
+    {
+      "who": "Jon Phillips",
+      "rating": 5,
+      "about": "Chantel",
+      "url": "https://www.google.com/maps/place/Avenue+88/@1.3497916,103.8492158,17z/data=!4m8!3m7!1s0x31da1747cfccf013:0x3405354d82901174!8m2!3d1.3497916!4d103.8492158!9m1!1b1!16s%2Fg%2F11lf_5xwpd",
+      "partial": true,
+      "text": "Chantel was brilliant. We exchanged messages prior to my arrival in Singapore and she quickly narrowed down suitable properties and then ran me through various areas to make sure she had my criteria correct. Under two weeks from arriving in …"
+    },
+    {
+      "who": "chisiong see",
+      "rating": 5,
+      "about": "Benny Poh",
+      "url": "https://www.google.com/maps/place/Avenue+88/@1.3497916,103.8492158,17z/data=!4m8!3m7!1s0x31da1747cfccf013:0x3405354d82901174!8m2!3d1.3497916!4d103.8492158!9m1!1b1!16s%2Fg%2F11lf_5xwpd",
+      "text": "Benny was my agent that assisted me in both buying and selling of my property. Me and my wife visit countless property before committing to the current one which we are still happily staying. Benny was helpful and always there to provide guidance along our way towards our journey to our dream home. Strongly recommended. If i am upgrading or buying another property will definitely look for him again. A big thank u to my agent Benny."
+    },
+    {
+      "who": "Bryan C",
+      "rating": 5,
+      "about": "Phoebe",
+      "url": "https://www.google.com/maps/place/Avenue+88/@1.3497916,103.8492158,17z/data=!4m8!3m7!1s0x31da1747cfccf013:0x3405354d82901174!8m2!3d1.3497916!4d103.8492158!9m1!1b1!16s%2Fg%2F11lf_5xwpd",
+      "partial": true,
+      "text": "Phoebe was an amazing agent to work with for my HDB purchase. She represented me as a buyer and was incredibly patient throughout the whole journey, taking the time to understand my specific criteria and helping me narrow down to the exact …"
+    },
+    {
+      "who": "Francis Choy",
+      "rating": 5,
+      "about": "Jackie Mang",
+      "url": "https://www.google.com/maps/place/Avenue+88/@1.3497916,103.8492158,17z/data=!4m8!3m7!1s0x31da1747cfccf013:0x3405354d82901174!8m2!3d1.3497916!4d103.8492158!9m1!1b1!16s%2Fg%2F11lf_5xwpd",
+      "text": "Jackie Mang is very professional and meticulous. He follows up on all requirements and the job is always completed seamlessly. I would recommend his services without hesitation."
+    },
+    {
+      "who": "sugi siva",
+      "rating": 5,
+      "about": "Louis Tay",
+      "url": "https://www.google.com/maps/place/Avenue+88/@1.3497916,103.8492158,17z/data=!4m8!3m7!1s0x31da1747cfccf013:0x3405354d82901174!8m2!3d1.3497916!4d103.8492158!9m1!1b1!16s%2Fg%2F11lf_5xwpd",
+      "partial": true,
+      "text": "Louis Tay was truly exceptional in handling the sale of my house. From start to finish, he went above and beyond what I ever expected from a real estate agent — from arranging and overseeing repairs to even disposing of furniture for me. …"
+    },
+    {
+      "who": "Joavian Ajsx",
+      "rating": 5,
+      "about": "Benny Poh",
+      "url": "https://www.google.com/maps/place/Avenue+88/@1.3497916,103.8492158,17z/data=!4m8!3m7!1s0x31da1747cfccf013:0x3405354d82901174!8m2!3d1.3497916!4d103.8492158!9m1!1b1!16s%2Fg%2F11lf_5xwpd",
+      "text": "Benny is a very professional, friendly and reliable property agent. He is patient, helpful and always responsive to our needs. He made the entire sale process smooth and hassle-free. Highly recommended!"
+    },
+    {
+      "who": "Jen L",
+      "rating": 5,
+      "about": "Jason Ang",
+      "url": "https://www.google.com/maps/place/Avenue+88/@1.3497916,103.8492158,17z/data=!4m8!3m7!1s0x31da1747cfccf013:0x3405354d82901174!8m2!3d1.3497916!4d103.8492158!9m1!1b1!16s%2Fg%2F11lf_5xwpd",
+      "text": "Jason is one of the best agents around. Knowledgeable and provides good analysis of the best course of action aligned with your situation. He is also familiar with the typical tenancy maintenance issues helping us to save costs."
+    },
+    {
+      "who": "L",
+      "rating": 5,
+      "about": "Jackie Mang",
+      "url": "https://www.google.com/maps/place/Avenue+88/@1.3497916,103.8492158,17z/data=!4m8!3m7!1s0x31da1747cfccf013:0x3405354d82901174!8m2!3d1.3497916!4d103.8492158!9m1!1b1!16s%2Fg%2F11lf_5xwpd",
+      "partial": true,
+      "text": "We engaged Jackie to assist us with the sale of our property as well as for the purchase of our next. His boundless patience and quiet confidence helped us immensely throughout the entire process - providing us with full guidance from …"
+    },
     {
       "text": "Jason is very prompt, responsible and knowledgeable with the market condition. He crafted an effective strategy to cater to my needs leading to an outstanding sales experience in both transactional and price. He's detailed and leave no room for miss-interpretation and ambiguities. Great job and keep it up, Jason!",
       "who": "A client",

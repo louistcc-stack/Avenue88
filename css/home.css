@@ -200,3 +200,4 @@ a.rev-src:hover span{text-decoration:underline}
 .lobby h1.lobby-line{gap:0}
 .tool-watch{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;color:var(--gold);text-decoration:none}
 .tool-watch:hover,.tool-watch:focus-visible{text-decoration:underline}
+.rev-all{text-align:center;margin:22px 0 0}.rev-all a{font-weight:700;color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px}
