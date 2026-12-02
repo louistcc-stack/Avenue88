@@ -29,7 +29,7 @@ let cur=1;
 
 const val=n=>{const el=f.elements[n];return el?String(el.value||'').trim():''};
 const goal=()=>val('goal');
-function oops(t){err.textContent=t;err.hidden=!t}
+function oops(t){const tm=f.querySelector('.tel-msg.bad');if(t&&tm&&tm.textContent===t){err.hidden=true;f.elements.phone.focus();return}err.textContent=t;err.hidden=!t}
 
 function show(n,focus=true){
  cur=n;
@@ -46,7 +46,7 @@ function check(n){
  if(n===2&&!val('timeline'))return 'Let us know roughly when you are hoping to move.';
  if(n===3){
   if(!val('name'))return 'Please add your name.';
-  if(!/^\+?[\d\s-]{8,}$/.test(val('phone')))return 'Please add a valid mobile number.';
+  {const ph=window.a88Phone(val('phone'));if(!ph.ok)return ph.msg;}
   const em=val('email');if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return 'That email address does not look right.';
   if(!f.elements.consent.checked)return 'Please tick the consent box so we can contact you.';
  }
@@ -84,7 +84,7 @@ f.addEventListener('submit',e=>{
  const fields={
   'Lead ID':id,'Priority':temp,'Interested in':g.label,'Timeline':val('timeline'),
   'Property type':val('type'),'Town / estate':val('town'),'Budget':val('budget'),'Message':val('message'),
-  'Name':name,'Mobile':val('phone'),'Email':val('email'),'Contact by':val('contactVia'),'Best time':val('bestTime'),
+  'Name':name,'Mobile':window.a88Phone(val('phone')).num,'Email':val('email'),'Contact by':val('contactVia'),'Best time':val('bestTime'),
   'Came from':[q.get('utm_source'),q.get('utm_campaign')].filter(Boolean).join(' / ')||(document.referrer?new URL(document.referrer).hostname:'Direct'),
   'Page':location.pathname
  };

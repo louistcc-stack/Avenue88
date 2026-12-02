@@ -8,7 +8,7 @@ const back=f.querySelector('.vr-back'),next=f.querySelector('.vr-next'),send=f.q
 let cur=1,addr=null;
 const v=n=>{const el=f.elements[n];if(!el)return'';if(el instanceof RadioNodeList)return el.value||'';return String(el.value||'').trim()};
 const ptype=()=>v('ptype');
-function oops(t){err.textContent=t;err.hidden=!t}
+function oops(t){const tm=f.querySelector('.tel-msg.bad');if(t&&tm&&tm.textContent===t){err.hidden=true;f.elements.phone.focus();return}err.textContent=t;err.hidden=!t}
 function sync(){
  const t=ptype();
  f.querySelectorAll('[data-for]').forEach(el=>{el.hidden=!el.dataset.for.split(' ').includes(t)});
@@ -34,7 +34,7 @@ function check(n){
  if(n===2&&t==='hdb'&&!v('flatType'))return 'Please choose your flat type.';
  if(n===3){
   if(!v('name'))return 'Please add your name.';
-  if(!/^\+?[\d\s-]{8,}$/.test(v('phone')))return 'Please add a valid mobile number.';
+  {const ph=window.a88Phone(v('phone'));if(!ph.ok)return ph.msg;}
   const em=v('email');if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return 'That email address does not look right.';
   if(!f.elements.consent.checked)return 'Please tick the consent box so we can contact you.';
  }
@@ -74,7 +74,7 @@ f.addEventListener('submit',e=>{
   'Bought in last 4 years (SSD)':t==='condo'?(v('recent')==='yes'?'Yes':'No'):'',
   'Flat type':t==='hdb'?(f.elements.flatType.selectedOptions[0]||{}).text:'','Unit size':size,
   'Last renovation':v('renoYear'),'Renovation amount':v('renoAmt')?'S$'+v('renoAmt'):'',
-  'Reason':v('reason'),'Name':v('name'),'Mobile':v('phone'),'Email':v('email'),
+  'Reason':v('reason'),'Name':v('name'),'Mobile':window.a88Phone(v('phone')).num,'Email':v('email'),
   'Form':'Valuation report','Page':location.pathname
  };
  Object.keys(fields).forEach(k=>{if(!fields[k])delete fields[k]});

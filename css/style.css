@@ -599,3 +599,7 @@ footer .legal{flex:1 1 420px;max-width:640px;margin:0;text-align:right;line-heig
 @media(max-width:900px){.vr-wrap{grid-template-columns:1fr}.vr-types{grid-template-columns:1fr}.vr-types label{flex-direction:row;align-items:baseline;gap:10px}}
 .vr-nav [hidden],.vr-card [hidden]{display:none!important}
 .vr-card,.vr-side{min-width:0}
+.tel-msg{margin:6px 0 0;font-size:13px;font-weight:700;min-height:0}
+.tel-msg.ok{color:#168a45}
+.tel-msg.bad{color:#b42318}
+input[aria-invalid=true]{border-color:#b42318!important}
