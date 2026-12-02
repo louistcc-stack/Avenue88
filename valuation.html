@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>What's my home worth? | Avenue 88</title>
-<meta name="description" content="Tell Avenue 88 about your home. We'll come back with an honest price range.">
+<meta name="description" content="Free valuation report for your HDB, EC or condo, checked by a CEA-registered Avenue 88 agent and sent within 24 hours.">
 <meta name="theme-color" content="#FAF7F2">
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261202">
+<link rel="stylesheet" href="css/style.css?v=20261202d">
 </head>
 <body>
 <header class="nav">
@@ -24,11 +24,12 @@
 <section class="vhero">
 <div>
 <h1>PLANNING YOUR<br>NEXT MOVE<span>.</span></h1>
-<p class="lead">Let's do the maths together first. An honest price range for selling, buying, or an HDB upgrade.</p>
+<p class="lead">Get a free valuation report on your HDB, EC or condo. Checked by a CEA-registered agent and sent to you within 24 hours.</p>
 <div class="cta">
-<a class="btn gold" href="#val-form">Get my free assessment</a>
+<a class="btn gold" href="#contact">Start my free valuation</a>
 <a class="btn ghost" href="https://wa.me/6580830688?text=Hi%20Avenue%2088%2C%20I%27d%20like%20a%20price%20range%20for%20my%20home." target="_blank" rel="noopener">WhatsApp us</a>
 </div>
+<ul class="vtrust"><li>No login, no OTP</li><li>Checked by a CEA-registered agent</li><li>Details kept private</li></ul>
 </div>
 <div class="vphone">
 <video id="val-video" playsinline preload="metadata" controls poster="assets/video/valuation-poster.jpg">
@@ -38,6 +39,90 @@
 <button class="vplay" id="val-play" type="button" aria-label="Play">▶</button>
 </div>
 </section>
+
+<section class="section" id="contact"><div class="wrap vr-wrap">
+<div class="vr-card">
+<h2>Get your valuation report.</h2>
+<p class="lead">Three short steps. About two minutes.</p>
+<ol class="vr-dots" aria-label="Progress"><li class="on"><span>1</span>Property</li><li><span>2</span>Details</li><li><span>3</span>Contact</li></ol>
+<form id="vr" novalidate>
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="sizeUnit" value="sq ft">
+<fieldset class="vr-step" data-step="1">
+<legend>What kind of home is it?</legend>
+<div class="vr-types">
+<label><input type="radio" name="ptype" value="hdb"><b>HDB</b><small>Any flat type</small></label>
+<label><input type="radio" name="ptype" value="ec"><b>EC</b><small>Executive condo</small></label>
+<label><input type="radio" name="ptype" value="condo"><b>Private condo</b><small>Condo or apartment</small></label>
+</div>
+<div class="field-row">
+<div class="field"><label for="vr-postal">Postal code</label><input id="vr-postal" name="postal" inputmode="numeric" maxlength="6" placeholder="e.g. 560123" autocomplete="postal-code"><p class="vr-addr" aria-live="polite"></p></div>
+<div class="field"><label for="vr-unit">Unit number</label><input id="vr-unit" name="unit" placeholder="e.g. 12-345" autocomplete="off"></div>
+</div>
+<div class="vr-q" data-for="hdb ec" hidden>
+<p class="vr-qt">Has it met its Minimum Occupation Period (MOP)?</p>
+<div class="vr-yn"><label><input type="radio" name="mop" value="yes"><span>Yes</span></label><label><input type="radio" name="mop" value="no"><span>Not yet</span></label></div>
+<p class="vr-mopnote" hidden>No problem. You can't sell before the MOP, but we can still value it and plan around the date you become eligible.</p>
+</div>
+<div class="vr-q" data-for="condo" hidden>
+<p class="vr-qt">Did you buy it in the last 4 years?</p>
+<div class="vr-yn"><label><input type="radio" name="recent" value="yes"><span>Yes</span></label><label><input type="radio" name="recent" value="no"><span>No</span></label></div>
+<p class="vr-hint">We ask because selling within 4 years of buying may mean Seller's Stamp Duty, which changes what you take home.</p>
+</div>
+</fieldset>
+<fieldset class="vr-step" data-step="2" hidden>
+<legend>A few details <small>(all optional, except flat type for HDB)</small></legend>
+<div class="field" data-for="hdb" hidden><label for="vr-ft">Flat type</label><select id="vr-ft" name="flatType"><option value="">Choose</option><option value="2R">2-room</option><option value="3R">3-room</option><option value="4R">4-room</option><option value="5R">5-room</option><option value="EX">Executive</option><option value="MG">Multi-generation</option></select></div>
+<div class="field"><label for="vr-size">Unit size</label><div class="vr-sizerow"><input id="vr-size" name="size" inputmode="numeric" placeholder="e.g. 1,001"><div class="vr-unit" role="group" aria-label="Unit of size"><button type="button" data-u="sq ft" aria-pressed="true">sq ft</button><button type="button" data-u="sq m" aria-pressed="false">sq m</button></div></div></div>
+<div class="field-row">
+<div class="field"><label for="vr-ry">Last renovation <small>(year)</small></label><select id="vr-ry" name="renoYear"><option value="">Choose</option><option>Never renovated</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option><option>1994</option><option>1993</option><option>1992</option><option>1991</option><option>1990</option><option>1989</option><option>1988</option><option>1987</option><option>1986</option><option>1985</option><option>1984</option><option>1983</option><option>1982</option><option>1981</option><option>1980</option></select></div>
+<div class="field"><label for="vr-ra">Renovation amount <small>(S$)</small></label><input id="vr-ra" name="renoAmt" inputmode="numeric" placeholder="e.g. 40,000"></div>
+</div>
+<p class="vr-hint">Renovation helps us judge condition against recent sales, so a rough figure is fine.</p>
+</fieldset>
+<fieldset class="vr-step" data-step="3" hidden>
+<legend>Where should we send it?</legend>
+<div class="field"><label for="vr-name">Your name</label><input id="vr-name" name="name" autocomplete="name"></div>
+<div class="field-row">
+<div class="field"><label for="vr-phone">Mobile</label><input id="vr-phone" name="phone" type="tel" inputmode="tel" placeholder="8xxx xxxx" autocomplete="tel"></div>
+<div class="field"><label for="vr-email">Email <small>(optional)</small></label><input id="vr-email" name="email" type="email" placeholder="you@email.com" autocomplete="email"></div>
+</div>
+<div class="field"><label for="vr-reason">What's it for?</label><select id="vr-reason" name="reason"><option>Thinking of selling</option><option>Planning an upgrade</option><option>Refinancing</option><option>Just curious</option></select></div>
+<label class="consent"><input type="checkbox" name="consent"> <span>I agree that Avenue 88 (Huttons Asia Pte Ltd) may contact me about my valuation report and use my details in line with the PDPA.</span></label>
+</fieldset>
+<p class="vr-err" role="alert" hidden></p>
+<div class="vr-nav">
+<button class="vr-back" type="button" hidden>← Back</button>
+<button class="btn gold vr-next" type="button">Continue →</button>
+<button class="btn gold vr-send" type="submit" hidden>Send me my report</button>
+</div>
+<p class="vr-foot">No login. No OTP. A CEA-registered Avenue 88 agent checks every report before it is sent.</p>
+</form>
+<div id="vr-thanks" class="vr-thanks" hidden>
+<h3>Thanks, <span data-name></span>. Your report is on its way.</h3>
+<p>One of our agents will check it and send it to you within 24 hours, usually by WhatsApp.</p>
+<p class="vr-fail" hidden>Our email didn't go through, so please tap the button below to send your details by WhatsApp.</p>
+<a class="btn btn-wa vr-wa" href="https://wa.me/6580830688" target="_blank" rel="noopener">Want it sooner? WhatsApp us</a>
+<div id="vr-near" class="vr-near" hidden>
+<h4 data-title></h4>
+<div class="vr-stats"><div><b data-range></b><span>Middle half of prices</span></div><div><b data-median></b><span>Median price</span></div><div><b data-psf></b><span>Median price per sq ft</span></div><div><b data-count></b><span>Sales</span></div></div>
+<div class="art-table"><table><thead><tr><th>Month</th><th>Block</th><th>Storey</th><th>Size</th><th>Lease from</th><th>Price</th></tr></thead><tbody></tbody></table></div>
+<p class="vr-hint" data-src></p>
+<p class="vr-hint">This is what similar flats sold for, not a valuation of your flat. Floor, facing, condition and remaining lease all move the price, which is what your report covers.</p>
+</div>
+</div>
+</div>
+<aside class="vr-side">
+<h3>What's in your report</h3>
+<ul>
+<li><b>An honest price range</b> for your home, from recent sales of similar units nearby.</li>
+<li><b>Bank valuations, for condos and ECs:</b> indicative valuations we request from major banks such as DBS, OCBC and UOB.</li>
+<li><b>What you're up against:</b> similar homes listed for sale near you right now.</li>
+<li><b>What you'd take home</b> after your loan and CPF refund, if you're thinking of selling.</li>
+</ul>
+<p class="vr-hint">For HDB flats, the official value comes from HDB after you grant an Option to Purchase. Your report gives you a realistic range before that.</p>
+</aside>
+</div></section>
 <section class="section" id="calculator"><div class="wrap">
 <h2>A first sketch.</h2>
 <p class="lead">Enter the numbers you already know. We add them up. This is not a valuation and not a bank offer.</p>
@@ -55,33 +140,13 @@
 </div>
 </form>
 </div></section>
-<section class="section" id="contact"><div class="wrap vform">
-<h2>Get your exact valuation.</h2>
-<p class="lead">Tell us about your home. We'll come back with a range. The form does not invent a price.</p>
-<form class="enquiry a88-lead" id="valuation" data-form="Home valuation" data-subject="Home valuation" novalidate>
-<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-<div class="vtabs" role="radiogroup" aria-label="What do you need?">
-<label><input type="radio" name="goal" value="sell" checked> What's my home worth?</label>
-<label><input type="radio" name="goal" value="upgrade"> Planning an HDB upgrade</label>
-</div>
-<div class="field"><label for="v-name">Your name</label><input id="v-name" name="name" required autocomplete="name"></div>
-<div class="field"><label for="v-phone">Mobile number</label><input id="v-phone" name="phone" type="tel" required inputmode="tel" placeholder="8xxx xxxx" autocomplete="tel"></div>
-<div class="field-row v-addr">
-<div class="field"><label for="v-address">Property address or postal code</label><input id="v-address" name="address" placeholder="e.g. Blk 123 Bishan St 12"></div>
-<div class="field"><label for="v-unit">Unit no.</label><input id="v-unit" name="unit" placeholder="#05-123" autocomplete="off"></div>
-</div>
-<div class="field"><label for="v-type">Property type</label><select id="v-type" name="type"><option>HDB</option><option>Condo / EC</option><option>Landed</option><option>Not sure yet</option></select></div>
-<label class="consent"><input type="checkbox" name="consent" required> <span>I agree that Avenue 88 (Huttons Asia Pte Ltd) may contact me about my enquiry and use my details in line with the PDPA.</span></label>
-<button class="btn gold" type="submit">Get my free assessment</button>
-<p class="form-note" aria-live="polite"></p>
-</form>
-</div></section>
 </main>
 <footer>
 <div class="fl"><img src="img/logo-avenue88.png" alt="Avenue 88"></div>
 <p class="legal">AVENUE 88 PROPERTY is an independent team under the umbrella of<br class="br-d"> HUTTONS ASIA PTE LTD (CEA Licence No. L3008899K)<br>3 Bishan Place #05-01 CPF Bishan Building Singapore 579838</p>
 </footer>
 <script src="js/main.js?v=20261121c"></script>
+<script src="js/valuation.js?v=1" defer></script>
 <script>
 (function(){
  var f=document.getElementById('afford'),out=document.getElementById('calc-out'),fig=document.getElementById('calc-fig');
