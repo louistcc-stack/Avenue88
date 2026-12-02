@@ -70,3 +70,31 @@
   .stats dd{text-align:left}
   .age-col small{font-size:10px;letter-spacing:-.02em}
 }
+/* Upgrade date planner */
+.plan-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:32px;align-items:start}
+.plan-in [hidden],.plan-out [hidden]{display:none!important}
+.plan-q{font-weight:800;margin:0 0 10px}
+.plan-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.plan-chips label{position:relative;cursor:pointer}
+.plan-chips input{position:absolute;opacity:0;pointer-events:none}
+.plan-chips span{display:block;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;font-weight:700;font-size:14px;background:var(--card)}
+.plan-chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.plan-chips input:focus-visible+span{outline:2px solid var(--navy);outline-offset:2px}
+.plan-out{min-width:0}
+.plan-sum{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 18px}
+.plan-sum li{padding:8px 12px;border-radius:10px;background:#EEF1FB;color:var(--navy);font-weight:700;font-size:14px}
+.plan-list{list-style:none;padding:0;margin:0;border-left:3px solid var(--line)}
+.plan-list li{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:0 0 18px 20px}
+.plan-list li::before{content:"";position:absolute;left:-9px;top:3px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--navy)}
+.plan-list li.pl-buy::before{border-color:var(--gold)}
+.plan-list li.pl-money::before{border-color:#168a45}
+.plan-list li.pl-deadline::before{border-color:#b42318;background:#b42318}
+.plan-list li.pl-deadline b{color:#b42318}
+.plan-list li.pl-past{opacity:.55}
+.plan-list time{font-weight:800;font-size:14px;line-height:1.4}
+.plan-list time small{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:var(--line);font-size:11px;font-weight:700;color:var(--mute)}
+.plan-list b{display:block;line-height:1.35}
+.plan-list p{margin:4px 0 0;font-size:14.5px;color:var(--mute);line-height:1.5}
+.plan-cta{margin:8px 0 0;font-size:15px}
+.plan-cta a{font-weight:700;color:var(--gold-ink)}
+@media(max-width:900px){.plan-grid{grid-template-columns:1fr}.plan-list li{grid-template-columns:1fr;gap:2px}}

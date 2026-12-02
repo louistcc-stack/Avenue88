@@ -12,7 +12,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css?v=20261202">
-<link rel="stylesheet" href="css/hdb.css?v=20261105b">
+<link rel="stylesheet" href="css/hdb.css?v=20261202">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Avenue 88 Property","url":"https://www.avenue88property.com/","telephone":"+6580830688","email":"avenue88property@gmail.com","image":"https://www.avenue88property.com/","address":{"@type":"PostalAddress","streetAddress":"3 Bishan Place, #05-01, CPF Bishan Building","postalCode":"579838","addressCountry":"SG"},"parentOrganization":{"@type":"RealEstateAgent","name":"Huttons Asia Pte Ltd"},"sameAs":["https://www.facebook.com/Avenue88Property","https://www.instagram.com/avenue88property","https://www.youtube.com/c/Avenue88Property"]}</script>
 </head>
 <body>
@@ -97,6 +97,38 @@
 </div>
 </div></section>
 
+<section class="section" id="plan"><div class="wrap">
+<div class="section-head"><p class="eyebrow">Plan your dates</p><h2>Sell first or buy first? See your dates.</h2><p class="lead">Pick what you're buying next and one date. We lay out every step of your HDB sale and your next purchase, in the order that avoids paying ABSD by mistake.</p></div>
+<div class="plan-grid" id="planner">
+<form class="calc-card plan-in" onsubmit="return false">
+<p class="plan-q">What are you buying next?</p>
+<div class="plan-chips">
+<label><input type="radio" name="next" value="resale" checked><span>Resale condo</span></label>
+<label><input type="radio" name="next" value="launch"><span>New launch condo</span></label>
+<label><input type="radio" name="next" value="ec"><span>New EC</span></label>
+<label><input type="radio" name="next" value="hdb"><span>Another resale HDB</span></label>
+</div>
+<div data-show="resale">
+<p class="plan-q">Which order?</p>
+<div class="plan-chips">
+<label><input type="radio" name="route" value="sell" checked><span>Sell my flat first</span></label>
+<label><input type="radio" name="route" value="buy"><span>Buy the condo first</span></label>
+</div>
+</div>
+<div class="field" data-show="resale:sell hdb"><label for="pl-otp">When will you grant the option on your flat?</label><input id="pl-otp" type="date" name="hdbOtp"></div>
+<div class="field" data-show="resale:buy"><label for="pl-cex">When will you exercise the condo option?</label><input id="pl-cex" type="date" name="condoEx"></div>
+<div class="field" data-show="launch ec"><label for="pl-book">Booking date</label><input id="pl-book" type="date" name="booking"></div>
+<div class="field" data-show="launch ec"><label for="pl-top"><span data-show="launch">Expected TOP (keys)</span><span data-show="ec">Expected key collection</span></label><input id="pl-top" type="month" name="top"></div>
+<div class="field" data-show="resale:sell"><label for="pl-ext">Extension of stay after your sale</label><select id="pl-ext" name="ext"><option value="0">None</option><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months (max)</option></select></div>
+<p class="fine">Dates marked est. are typical timings, not promises. HDB, IRAS and your bank have the final say, so we check every case with you.</p>
+</form>
+<div class="plan-out">
+<ul class="plan-sum" id="plan-sum"></ul>
+<ol class="plan-list" id="plan-out" aria-live="polite"></ol>
+<p class="plan-cta">Want us to check your dates? <a href="https://wa.me/6580830688?text=Hi%20Avenue%2088%2C%20can%20you%20check%20my%20upgrade%20dates%3F" target="_blank" rel="noopener">WhatsApp us on 8083 0688</a>, or read <a href="sell-hdb-or-buy-condo-first-absd.html">Sell first or buy first?</a></p>
+</div>
+</div>
+</div></section>
 <section class="section soft" id="timeline"><div class="wrap">
 <div class="section-head"><p class="eyebrow">Age and the loan</p><h2>See the loan shrink as you get older.</h2><p class="lead">Same income, same debts, same 4% stress test. Only the age changes. From 30 to 55, the max tenure (and so the loan) gets shorter.</p></div>
 <p class="age-readout" id="age-readout">Age 38</p>
@@ -186,5 +218,6 @@
 </footer>
 <script src="js/main.js?v=20261121c"></script>
 <script src="js/hdb.js?v=20261121"></script>
+<script src="js/planner.js?v=1" defer></script>
 </body>
 </html>
