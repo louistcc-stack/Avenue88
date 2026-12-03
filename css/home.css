@@ -201,3 +201,7 @@ a.rev-src:hover span{text-decoration:underline}
 .tool-watch{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;color:var(--gold);text-decoration:none}
 .tool-watch:hover,.tool-watch:focus-visible{text-decoration:underline}
 .rev-all{text-align:center;margin:22px 0 0}.rev-all a{font-weight:700;color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px}
+/* Octa card: keep the score block inside the card on small phones */
+.octa-total{min-width:0}
+.octa-total small.octa-sample{display:block;width:fit-content}
+@media(max-width:600px){.octa-total b{font-size:clamp(52px,15vw,72px)}.octa-total span{font-size:17px}}
