@@ -1,0 +1,55 @@
+name: Update Instagram posts
+
+on:
+  schedule:
+    # Every day at 01:17 UTC (9:17am Singapore)
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-instagram
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the latest posts from Instagram
+        id: ig
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python3 scripts/update_instagram.py
+
+      - name: Save a renewed token, if Instagram issued a new one
+        if: steps.ig.outputs.new_token_changed == 'true' && env.GH_SECRETS_TOKEN != ''
+        env:
+          GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+        run: |
+          gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" < .ig_new_token
+          rm -f .ig_new_token
+
+      - name: Commit the Instagram files if they changed
+        run: |
+          rm -f .ig_new_token
+          git add -A -- data/instagram.json assets/instagram
+          if git diff --cached --quiet; then
+            echo "No new Instagram posts; skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Instagram posts"
+          git push origin HEAD
