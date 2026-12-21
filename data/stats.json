@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-12-14T17:09:04+00:00",
+ "last_updated": "2026-12-21T08:41:44+00:00",
  "source": "CEA via data.gov.sg dataset d_ee7e46d3c57f7865790704632b0aef71",
  "agents": {
   "Louis Tay": {
@@ -71,26 +71,26 @@
    "included_in_team": true
   },
   "Jackie Mang": {
-   "total": 187,
-   "since_2017": 187,
-   "last_12_months": 20,
+   "total": 194,
+   "since_2017": 194,
+   "last_12_months": 27,
    "last_12_months_from": "2026-01",
    "last_12_months_to": "2026-12",
    "focus": {
     "kind": "district",
     "name": "09",
-    "count": 58
+    "count": 59
    },
    "by_property_type": {
-    "CONDOMINIUM_APARTMENTS": 166,
+    "CONDOMINIUM_APARTMENTS": 173,
     "HDB": 19,
     "EXECUTIVE_CONDOMINIUM": 1,
     "LANDED": 1
    },
    "by_transaction_type": {
-    "WHOLE RENTAL": 121,
-    "RESALE": 53,
-    "NEW SALE": 12,
+    "WHOLE RENTAL": 126,
+    "RESALE": 54,
+    "NEW SALE": 13,
     "ROOM RENTAL": 1
    },
    "top_towns": {
@@ -102,28 +102,28 @@
     "BEDOK": 1
    },
    "top_districts": {
-    "09": 58,
-    "15": 12,
-    "02": 11,
+    "09": 59,
+    "15": 13,
+    "02": 12,
+    "16": 11,
     "20": 11,
-    "16": 10,
-    "21": 8
+    "03": 9
    },
    "first": "2017-11",
    "last": "2026-11",
    "last_24_months": {
     "from": "2025-01",
     "to": "2026-12",
-    "total": 39,
+    "total": 46,
     "by_property_type": {
-     "CONDOMINIUM_APARTMENTS": 33,
+     "CONDOMINIUM_APARTMENTS": 40,
      "HDB": 5,
      "LANDED": 1
     },
     "by_transaction_type": {
-     "RESALE": 18,
-     "WHOLE RENTAL": 13,
-     "NEW SALE": 8
+     "RESALE": 19,
+     "WHOLE RENTAL": 18,
+     "NEW SALE": 9
     },
     "top_towns": {
      "TAMPINES": 2,
@@ -133,9 +133,9 @@
     },
     "top_districts": {
      "20": 9,
-     "09": 6,
-     "19": 3,
-     "02": 3
+     "09": 7,
+     "02": 4,
+     "15": 3
     },
     "latest": "2026-11"
    },
@@ -143,9 +143,9 @@
    "included_in_team": true
   },
   "Benny Poh": {
-   "total": 161,
-   "since_2017": 161,
-   "last_12_months": 18,
+   "total": 162,
+   "since_2017": 162,
+   "last_12_months": 19,
    "last_12_months_from": "2026-01",
    "last_12_months_to": "2026-12",
    "focus": {
@@ -154,12 +154,12 @@
     "count": 26
    },
    "by_property_type": {
-    "CONDOMINIUM_APARTMENTS": 137,
+    "CONDOMINIUM_APARTMENTS": 138,
     "HDB": 23,
     "LANDED": 1
    },
    "by_transaction_type": {
-    "WHOLE RENTAL": 136,
+    "WHOLE RENTAL": 137,
     "RESALE": 24,
     "NEW SALE": 1
    },
@@ -175,22 +175,22 @@
     "09": 26,
     "10": 16,
     "15": 15,
-    "03": 11,
+    "03": 12,
     "16": 10,
     "04": 9
    },
    "first": "2017-10",
-   "last": "2026-10",
+   "last": "2026-11",
    "last_24_months": {
     "from": "2025-01",
     "to": "2026-12",
-    "total": 38,
+    "total": 39,
     "by_property_type": {
-     "CONDOMINIUM_APARTMENTS": 34,
+     "CONDOMINIUM_APARTMENTS": 35,
      "HDB": 4
     },
     "by_transaction_type": {
-     "WHOLE RENTAL": 33,
+     "WHOLE RENTAL": 34,
      "RESALE": 5
     },
     "top_towns": {
@@ -202,18 +202,18 @@
     "top_districts": {
      "09": 5,
      "10": 5,
-     "19": 3,
-     "15": 3
+     "03": 4,
+     "19": 3
     },
-    "latest": "2026-10"
+    "latest": "2026-11"
    },
    "reg_no": "R008885H",
    "included_in_team": true
   },
   "Chantel Teo": {
-   "total": 99,
-   "since_2017": 99,
-   "last_12_months": 5,
+   "total": 100,
+   "since_2017": 100,
+   "last_12_months": 6,
    "last_12_months_from": "2026-01",
    "last_12_months_to": "2026-12",
    "focus": {
@@ -223,16 +223,16 @@
    },
    "by_property_type": {
     "CONDOMINIUM_APARTMENTS": 75,
-    "HDB": 19,
+    "HDB": 20,
     "LANDED": 5
    },
    "by_transaction_type": {
     "WHOLE RENTAL": 69,
-    "RESALE": 28,
+    "RESALE": 29,
     "NEW SALE": 2
    },
    "top_towns": {
-    "SENGKANG": 3,
+    "SENGKANG": 4,
     "YISHUN": 3,
     "PASIR RIS": 3,
     "KALLANG/WHAMPOA": 2,
@@ -248,24 +248,24 @@
     "05": 4
    },
    "first": "2020-02",
-   "last": "2026-09",
+   "last": "2026-12",
    "last_24_months": {
     "from": "2025-01",
     "to": "2026-12",
-    "total": 19,
+    "total": 20,
     "by_property_type": {
      "CONDOMINIUM_APARTMENTS": 13,
-     "HDB": 5,
+     "HDB": 6,
      "LANDED": 1
     },
     "by_transaction_type": {
      "WHOLE RENTAL": 12,
-     "RESALE": 7
+     "RESALE": 8
     },
     "top_towns": {
+     "SENGKANG": 2,
      "MARINE PARADE": 1,
      "BUKIT PANJANG": 1,
-     "SENGKANG": 1,
      "PUNGGOL": 1
     },
     "top_districts": {
@@ -274,29 +274,29 @@
      "16": 1,
      "11": 1
     },
-    "latest": "2026-09"
+    "latest": "2026-12"
    },
    "reg_no": "R013641J",
    "included_in_team": true
   },
   "Phoebe Goh": {
-   "total": 32,
-   "since_2017": 32,
-   "last_12_months": 9,
+   "total": 34,
+   "since_2017": 34,
+   "last_12_months": 11,
    "last_12_months_from": "2026-01",
    "last_12_months_to": "2026-12",
    "focus": {
     "kind": "district",
     "name": "19",
-    "count": 4
+    "count": 5
    },
    "by_property_type": {
-    "CONDOMINIUM_APARTMENTS": 17,
+    "CONDOMINIUM_APARTMENTS": 19,
     "HDB": 15
    },
    "by_transaction_type": {
-    "WHOLE RENTAL": 15,
-    "RESALE": 13,
+    "WHOLE RENTAL": 16,
+    "RESALE": 14,
     "ROOM RENTAL": 4
    },
    "top_towns": {
@@ -308,26 +308,26 @@
     "BUKIT MERAH": 1
    },
    "top_districts": {
-    "19": 4,
+    "19": 5,
+    "15": 3,
     "10": 3,
     "18": 2,
     "21": 2,
-    "15": 2,
     "02": 1
    },
    "first": "2018-05",
-   "last": "2026-09",
+   "last": "2026-11",
    "last_24_months": {
     "from": "2025-01",
     "to": "2026-12",
-    "total": 16,
+    "total": 18,
     "by_property_type": {
      "HDB": 9,
-     "CONDOMINIUM_APARTMENTS": 7
+     "CONDOMINIUM_APARTMENTS": 9
     },
     "by_transaction_type": {
-     "RESALE": 7,
-     "WHOLE RENTAL": 6,
+     "RESALE": 8,
+     "WHOLE RENTAL": 7,
      "ROOM RENTAL": 3
     },
     "top_towns": {
@@ -338,33 +338,33 @@
     },
     "top_districts": {
      "10": 3,
+     "15": 2,
      "09": 1,
-     "20": 1,
-     "21": 1
+     "20": 1
     },
-    "latest": "2026-09"
+    "latest": "2026-11"
    },
    "reg_no": "R051932H",
    "included_in_team": true
   },
   "Brent Wang": {
-   "total": 131,
-   "since_2017": 131,
-   "last_12_months": 17,
+   "total": 139,
+   "since_2017": 139,
+   "last_12_months": 25,
    "last_12_months_from": "2026-01",
    "last_12_months_to": "2026-12",
    "focus": {
     "kind": "district",
     "name": "18",
-    "count": 93
+    "count": 99
    },
    "by_property_type": {
-    "CONDOMINIUM_APARTMENTS": 118,
+    "CONDOMINIUM_APARTMENTS": 126,
     "HDB": 10,
     "EXECUTIVE_CONDOMINIUM": 3
    },
    "by_transaction_type": {
-    "WHOLE RENTAL": 100,
+    "WHOLE RENTAL": 108,
     "RESALE": 18,
     "ROOM RENTAL": 10,
     "NEW SALE": 3
@@ -377,26 +377,26 @@
     "GEYLANG": 1
    },
    "top_districts": {
-    "18": 93,
-    "16": 10,
+    "18": 99,
+    "16": 12,
     "19": 4,
     "09": 3,
     "15": 3,
     "14": 2
    },
    "first": "2020-02",
-   "last": "2026-06",
+   "last": "2026-10",
    "last_24_months": {
     "from": "2025-01",
     "to": "2026-12",
-    "total": 45,
+    "total": 53,
     "by_property_type": {
-     "CONDOMINIUM_APARTMENTS": 39,
+     "CONDOMINIUM_APARTMENTS": 47,
      "HDB": 4,
      "EXECUTIVE_CONDOMINIUM": 2
     },
     "by_transaction_type": {
-     "WHOLE RENTAL": 32,
+     "WHOLE RENTAL": 40,
      "RESALE": 7,
      "ROOM RENTAL": 3,
      "NEW SALE": 3
@@ -407,37 +407,37 @@
      "GEYLANG": 1
     },
     "top_districts": {
-     "18": 29,
-     "16": 3,
+     "18": 35,
+     "16": 5,
      "17": 2,
      "15": 2
     },
-    "latest": "2026-06"
+    "latest": "2026-10"
    },
    "reg_no": "R057382I",
    "included_in_team": true
   },
   "Jason Ang": {
-   "total": 361,
-   "since_2017": 361,
-   "last_12_months": 32,
+   "total": 364,
+   "since_2017": 364,
+   "last_12_months": 35,
    "last_12_months_from": "2026-01",
    "last_12_months_to": "2026-12",
    "focus": {
     "kind": "district",
     "name": "15",
-    "count": 199
+    "count": 201
    },
    "by_property_type": {
-    "CONDOMINIUM_APARTMENTS": 310,
+    "CONDOMINIUM_APARTMENTS": 313,
     "HDB": 41,
     "LANDED": 8,
     "STRATA_LANDED": 1,
     "EXECUTIVE_CONDOMINIUM": 1
    },
    "by_transaction_type": {
-    "WHOLE RENTAL": 277,
-    "RESALE": 80,
+    "WHOLE RENTAL": 278,
+    "RESALE": 82,
     "NEW SALE": 4
    },
    "top_towns": {
@@ -449,9 +449,9 @@
     "TAMPINES": 3
    },
    "top_districts": {
-    "15": 199,
+    "15": 201,
+    "11": 16,
     "10": 15,
-    "11": 15,
     "18": 13,
     "09": 12,
     "03": 12
@@ -461,16 +461,16 @@
    "last_24_months": {
     "from": "2025-01",
     "to": "2026-12",
-    "total": 84,
+    "total": 87,
     "by_property_type": {
-     "CONDOMINIUM_APARTMENTS": 75,
+     "CONDOMINIUM_APARTMENTS": 78,
      "HDB": 7,
      "STRATA_LANDED": 1,
      "EXECUTIVE_CONDOMINIUM": 1
     },
     "by_transaction_type": {
-     "WHOLE RENTAL": 72,
-     "RESALE": 12
+     "WHOLE RENTAL": 73,
+     "RESALE": 14
     },
     "top_towns": {
      "MARINE PARADE": 2,
@@ -479,7 +479,7 @@
      "SEMBAWANG": 1
     },
     "top_districts": {
-     "15": 46,
+     "15": 48,
      "18": 4,
      "10": 4,
      "09": 4
@@ -491,27 +491,27 @@
   }
  },
  "team": {
-  "total": 1464,
-  "since_2017": 1464,
-  "last_12_months": 121,
+  "total": 1486,
+  "since_2017": 1486,
+  "last_12_months": 143,
   "last_12_months_from": "2026-01",
   "last_12_months_to": "2026-12",
   "focus": {
    "kind": "district",
    "name": "15",
-   "count": 244
+   "count": 248
   },
   "by_property_type": {
-   "CONDOMINIUM_APARTMENTS": 908,
-   "HDB": 534,
+   "CONDOMINIUM_APARTMENTS": 929,
+   "HDB": 535,
    "LANDED": 16,
    "EXECUTIVE_CONDOMINIUM": 5,
    "STRATA_LANDED": 1
   },
   "by_transaction_type": {
-   "WHOLE RENTAL": 800,
-   "RESALE": 625,
-   "NEW SALE": 22,
+   "WHOLE RENTAL": 816,
+   "RESALE": 630,
+   "NEW SALE": 23,
    "ROOM RENTAL": 17
   },
   "top_towns": {
@@ -523,45 +523,45 @@
    "GEYLANG": 38
   },
   "top_districts": {
-   "15": 244,
-   "18": 128,
-   "09": 122,
-   "03": 49,
+   "15": 248,
+   "18": 135,
+   "09": 123,
+   "03": 51,
    "10": 47,
-   "16": 40
+   "16": 43
   },
   "first": "2017-01",
-  "last": "2026-11",
+  "last": "2026-12",
   "last_24_months": {
    "from": "2025-01",
    "to": "2026-12",
-   "total": 296,
+   "total": 318,
    "by_property_type": {
-    "CONDOMINIUM_APARTMENTS": 221,
-    "HDB": 69,
+    "CONDOMINIUM_APARTMENTS": 242,
+    "HDB": 70,
     "EXECUTIVE_CONDOMINIUM": 3,
     "LANDED": 2,
     "STRATA_LANDED": 1
    },
    "by_transaction_type": {
-    "WHOLE RENTAL": 193,
-    "RESALE": 86,
-    "NEW SALE": 11,
+    "WHOLE RENTAL": 209,
+    "RESALE": 91,
+    "NEW SALE": 12,
     "ROOM RENTAL": 6
    },
    "top_towns": {
+    "SENGKANG": 8,
     "TOA PAYOH": 7,
-    "SENGKANG": 7,
     "ANG MO KIO": 5,
     "KALLANG/WHAMPOA": 5
    },
    "top_districts": {
-    "15": 55,
-    "18": 34,
-    "09": 24,
+    "15": 59,
+    "18": 41,
+    "09": 25,
     "10": 14
    },
-   "latest": "2026-11"
+   "latest": "2026-12"
   },
   "included": [
    "Louis Tay",
