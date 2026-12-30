@@ -28,7 +28,7 @@ shell = open(os.path.join(ROOT, "news.html")).read()
 HEAD_END = shell.index("<main>"); FOOT_START = shell.index("</main>")
 nav_part = shell[shell.index("<body>"):HEAD_END]
 foot_part = shell[FOOT_START:]
-foot_part = foot_part.replace('<script src="js/main.js', '<script src="3d/agent.js?v=2"></script>\n<script src="js/main.js', 1)
+foot_part = foot_part.replace('<script src="js/main.js', '<script src="3d/agent.js?v=3"></script>\n<script src="js/main.js', 1)
 css_v = re.search(r'css/style\.css\?v=([0-9a-z]+)', shell).group(1)
 
 projects = json.load(open(os.path.join(ROOT, "3d", "projects.json")))
