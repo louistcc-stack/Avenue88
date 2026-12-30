@@ -9,11 +9,11 @@ function draw(){
  all.forEach(p=>{
   const hay=[p.name,p.area,'district '+p.district,'d'+p.district,p.region,REG[p.region]||''].join(' ').toLowerCase();
   if((q&&!hay.includes(q))||(st.region&&p.region!==st.region))return;n++;
-  const li=el('li'),a=el('a','m3-card');a.href=p.link;
+  const L=window.a88AgentLink||(u=>u),slug=p.link.replace(/\/$/,'').split('/').pop();const li=el('li'),a=el('a','m3-card');a.href=L(p.link);
   const shot=el('div','m3-shot');if(p.image){const img=el('img');img.src=p.image;img.alt='';img.loading='lazy';shot.append(img)}else shot.textContent=p.name;a.append(shot);
   const b=el('div','m3-body'),tags=el('div','m3-tags');tags.append(el('span',null,p.region),el('span',null,'District '+p.district));if(p.status)tags.append(el('span','st'+(/now/i.test(p.status)?' now':''),p.status));
   b.append(tags,el('h3',null,p.name),el('p',null,[p.area,p.units?Number(p.units).toLocaleString('en-SG')+' homes':'',p.tenure].filter(Boolean).join(' · ')),el('p','m3-tools',p.tools||''),el('span','m3-go','Open the 3D model →'));
-  a.append(b);li.append(a);grid.append(li);
+  a.append(b);const fx=el('a','m3-facts','Project facts');fx.href=L('project-'+slug+'.html');li.append(a,fx);grid.append(li);
  });
  document.getElementById('m3-none').hidden=n>0;
  document.getElementById('m3-count').textContent=n+(n===1?' project':' projects')+(n<all.length?' of '+all.length:'');

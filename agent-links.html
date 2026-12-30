@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agent links | Avenue 88</title>
+<meta name="description" content="Personal project links for Avenue 88 agents.">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/style.css?v=20261230">
+<link rel="stylesheet" href="css/launches.css?v=20261230b">
+</head>
+<body>
+<header class="nav">
+<a class="brand" href="index.html"><img src="img/logo-avenue88.png" alt="Avenue 88" width="180" height="40"></a>
+<div class="nav-right">
+<button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+<nav id="nav"></nav>
+<a class="pill" href="https://wa.me/6580830688" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+</header>
+<main>
+<section class="section"><div class="wrap narrow" style="max-width:820px">
+<p class="eyebrow">For Avenue 88 agents</p>
+<h1 style="font-size:clamp(30px,5vw,46px);text-transform:none;margin:8px 0 12px">Your project links</h1>
+<p class="lead" style="margin:0 0 20px">Pick your name. Send these links to clients: when they tap WhatsApp inside a 3D model or project page, the enquiry comes to you, and the team gets an email saying it came from your link. The link remembers you on that phone for 30 days.</p>
+<div class="m3-chips" id="who" role="group" aria-label="Choose your name" style="margin:0 0 22px"></div>
+<div id="links"></div>
+<p class="fine" style="margin-top:22px;font-size:13px;color:var(--mute)">An agent without a WhatsApp number in 3d/agent.js gets enquiries on the team line (8083 0688), with their name in the message.</p>
+</div></section>
+</main>
+<footer>
+<div class="fl"><img src="img/logo-avenue88.png" alt="Avenue 88"></div>
+<p class="legal">AVENUE 88 PROPERTY is an independent team under the umbrella of<br class="br-d"> HUTTONS ASIA PTE LTD (CEA Licence No. L3008899K)<br>3 Bishan Place #05-01 CPF Bishan Building Singapore 579838</p>
+</footer>
+<script src="js/main.js?v=20261202"></script>
+<script src="3d/agent.js?v=2"></script>
+<script>
+(function(){
+ var R=window.A88_ROSTER||{},who=document.getElementById('who'),out=document.getElementById('links'),base=location.href.replace(/[^/]*$/,''),projects=[];
+ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+ function copy(txt,b){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy link'},1500)}).catch(function(){prompt('Copy this link',txt)})}
+ function row(label,url){var r=el('div','al-row'),t=el('div','al-t'),a=el('a',null,url);a.href=url;a.target='_blank';a.rel='noopener';t.append(el('b',null,label),a);
+  var c=el('button','m3-chip','Copy link');c.type='button';c.onclick=function(){copy(url,c)};
+  var w=el('a','m3-chip','Send on WhatsApp');w.href='https://wa.me/?text='+encodeURIComponent(label+': '+url);w.target='_blank';w.rel='noopener';w.style.display='inline-grid';w.style.placeItems='center';w.style.textDecoration='none';
+  var bx=el('div','al-btns');bx.append(c,w);r.append(t,bx);return r}
+ function show(id){out.textContent='';[].forEach.call(who.children,function(c){c.setAttribute('aria-pressed',String(c.dataset.id===id))});
+  out.append(row('All new launches in 3D',base+'launches.html?agent='+id+'#models'));
+  projects.forEach(function(p){var s=p.link.replace(/\/$/,'').split('/').pop();
+   out.append(el('h3',null,p.name));out.append(row(p.name+' 3D model',base+p.link+'?agent='+id));out.append(row(p.name+' project facts',base+'project-'+s+'.html?agent='+id))})}
+ Object.keys(R).forEach(function(id){var b=el('button','m3-chip',R[id].name);b.type='button';b.dataset.id=id;b.setAttribute('aria-pressed','false');b.onclick=function(){show(id)};who.append(b)});
+ fetch('3d/projects.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){projects=d.sort(function(a,b){return a.name.localeCompare(b.name)});out.textContent='Choose your name above.'});
+})();
+</script>
+<style>.al-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;margin:0 0 10px;background:#fff;border:1px solid var(--line);border-radius:12px}.al-t{min-width:0;flex:1 1 300px}.al-t b{display:block}.al-t a{font-size:13px;color:var(--mute);word-break:break-all}.al-btns{display:flex;gap:8px}#links h3{margin:22px 0 8px;font-size:18px}</style>
+</body>
+</html>
