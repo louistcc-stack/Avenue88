@@ -7,13 +7,13 @@
  var TEAM_WA = "+65 8083 0688";
  var BASE = {brand: "Avenue 88 Property", agency: "Huttons Asia Pte Ltd", agencyLicence: "L3008899K"};
  var ROSTER = {
-  louis:   {name: "Louis Tay",   cea: "R000567G", whatsapp: "+65 8166 8767"},
-  jackie:  {name: "Jackie Mang", cea: "R008878E", whatsapp: "+65 9733 6584"},
-  benny:   {name: "Benny Poh",   cea: "R008885H", whatsapp: "+65 9835 8724"},
-  chantel: {name: "Chantel Teo", cea: "R013641J", whatsapp: "+65 9656 6824"},
-  phoebe:  {name: "Phoebe Goh",  cea: "R051932H", whatsapp: "+65 8318 0714"},
-  brent:   {name: "Brent Wang",  cea: "R057382I", whatsapp: "+65 9222 0822"},
-  jason:   {name: "Jason Ang",   cea: "R008889J", whatsapp: "+65 9688 0751"}
+  louis:   {name: "Louis Tay",   cea: "R000567G", whatsapp: ""},
+  jackie:  {name: "Jackie Mang", cea: "R008878E", whatsapp: ""},
+  benny:   {name: "Benny Poh",   cea: "R008885H", whatsapp: ""},
+  chantel: {name: "Chantel Teo", cea: "R013641J", whatsapp: ""},
+  phoebe:  {name: "Phoebe Goh",  cea: "R051932H", whatsapp: ""},
+  brent:   {name: "Brent Wang",  cea: "R057382I", whatsapp: ""},
+  jason:   {name: "Jason Ang",   cea: "R008889J", whatsapp: ""}
  };
  var DEFAULT = "louis", KEY = "a88-agent", DAYS = 30, id = null;
  try{
