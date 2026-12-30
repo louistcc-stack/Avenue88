@@ -2,6 +2,7 @@
 User-agent: *
 Allow: /
 Disallow: /agent-links.html
+Disallow: /admin.html
 
 User-agent: GPTBot
 Allow: /

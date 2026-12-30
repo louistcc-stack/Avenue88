@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Avenue 88</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/style.css?v=20261230">
+<style>
+.adm{max-width:960px;margin:0 auto;padding:40px 16px 80px}
+.adm h1{font-size:clamp(28px,4vw,40px);text-transform:none;margin:0 0 6px}
+.adm .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+.adm label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--mute);margin:10px 0 6px}
+.adm input,.adm select{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;background:#fff}
+.adm .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adm .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.adm button{height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--navy);background:var(--navy);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.adm button.ghost{background:#fff;color:var(--navy)}
+.adm button:disabled{opacity:.5;cursor:default}
+.adm table{width:100%;border-collapse:collapse;font-size:15px}
+.adm th,.adm td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.adm th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.adm td input{height:38px}
+.adm .msg{margin:10px 0 0;font-weight:700}
+.adm .ok{color:#168a45}.adm .bad{color:#b42318}
+.adm .scroll{overflow-x:auto}
+.adm .scroll table{min-width:640px}
+.adm .muted{color:var(--mute);font-size:14px}
+@media(max-width:600px){.adm .row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="adm">
+<p class="eyebrow">Avenue 88</p>
+<h1>Admin</h1>
+<p class="muted">Agents' WhatsApp numbers and website leads. This page is not linked from the website.</p>
+
+<section class="card" id="login">
+<h2 style="margin:0">Log in</h2>
+<div class="row">
+<div><label for="em">Email</label><input id="em" type="email" autocomplete="username"></div>
+<div><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" minlength="8"></div>
+</div>
+<div class="btns"><button id="in" type="button">Log in</button><button id="up" class="ghost" type="button">Create my admin account</button><button id="reset" class="ghost" type="button">Forgot password</button></div>
+<p class="msg" id="lmsg" aria-live="polite"></p>
+</section>
+
+<div id="app" hidden>
+<section class="card">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 style="margin:0">Agents</h2><span class="muted" id="who"></span></div>
+<p class="muted">Clients who open an agent's link are sent to that agent's WhatsApp. If an agent is switched off or has no number, the team line (8083 0688) is used.</p>
+<div class="scroll"><table><thead><tr><th>Link name</th><th>Name</th><th>CEA</th><th>WhatsApp</th><th>On</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<h3 style="margin:22px 0 0">Add an agent</h3>
+<div class="row"><div><label for="nid">Link name (lowercase, e.g. sarah)</label><input id="nid"></div><div><label for="nname">Full name</label><input id="nname"></div></div>
+<div class="row"><div><label for="ncea">CEA number</label><input id="ncea"></div><div><label for="nwa">WhatsApp</label><input id="nwa" type="tel" placeholder="9123 4567"></div></div>
+<div class="btns"><button id="add" type="button">Add agent</button></div>
+<p class="muted">A new agent's link works straight away. To show their name and CEA number inside the 3D models, ask Claude to add them to the website too.</p>
+<p class="msg" id="amsg" aria-live="polite"></p>
+</section>
+<section class="card">
+<h2 style="margin:0">Recent leads from agent links</h2>
+<p class="muted">Every WhatsApp tap that came through an agent's link, newest first.</p>
+<div class="scroll"><table><thead><tr><th>When</th><th>Agent</th><th>Project</th><th>Unit</th><th>Button</th></tr></thead><tbody id="leads"></tbody></table></div>
+</section>
+<div class="btns"><a class="btn ghost" href="agent-links.html">Agent links page</a><button id="out" class="ghost" type="button">Log out</button></div>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+ var URL_ = "https://atrzoroghjelsdcpsmos.supabase.co", KEY = "sb_publishable_Q7f3-2OsYrqBkuDaGBFMKg_rUtEArG0";
+ var sb = supabase.createClient(URL_, KEY), $ = function(i){ return document.getElementById(i); };
+ function say(el, t, ok){ el.textContent = t; el.className = "msg " + (ok ? "ok" : "bad"); }
+ function phone(v){ var d = String(v || "").replace(/\D/g, ""); if(!d) return ""; if(d.length === 10 && d.indexOf("65") === 0) d = d.slice(2); if(/^[89]\d{7}$/.test(d)) return "+65 " + d.slice(0,4) + " " + d.slice(4); return null; }
+ function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+ async function show(){
+  var s = (await sb.auth.getSession()).data.session;
+  $("login").hidden = !!s; $("app").hidden = !s; if(!s) return;
+  $("who").textContent = s.user.email;
+  var r = await sb.from("agents").select("*").order("name");
+  if(r.error || !r.data){ $("rows").innerHTML = '<tr><td colspan="6" class="bad">This account is not an admin.</td></tr>'; return; }
+  if(!r.data.length){ var chk = await sb.rpc("am_i_admin"); if(!chk.data){ $("rows").innerHTML = '<tr><td colspan="6" class="bad">This account is not an admin.</td></tr>'; return; } }
+  $("rows").innerHTML = r.data.map(function(a){ return '<tr data-id="' + esc(a.id) + '"><td>' + esc(a.id) + '</td><td><input value="' + esc(a.name) + '" data-f="name"></td><td><input value="' + esc(a.cea) + '" data-f="cea"></td><td><input value="' + esc(a.whatsapp) + '" data-f="whatsapp" type="tel"></td><td><input type="checkbox" data-f="active" style="width:auto;height:auto"' + (a.active ? " checked" : "") + '></td><td><button type="button" data-save>Save</button></td></tr>'; }).join("");
+  var l = await sb.from("lead_clicks").select("*").order("at", {ascending: false}).limit(100);
+  $("leads").innerHTML = (l.data || []).map(function(x){ return "<tr><td>" + esc(new Date(x.at).toLocaleString("en-SG")) + "</td><td>" + esc(x.agent_name || x.agent) + "</td><td>" + esc(x.project) + "</td><td>" + esc(x.unit) + "</td><td>" + esc(x.button) + "</td></tr>"; }).join("") || '<tr><td colspan="5" class="muted">No leads yet.</td></tr>';
+ }
+ $("rows").addEventListener("click", async function(e){
+  var b = e.target.closest("[data-save]"); if(!b) return; var tr = b.closest("tr"), f = {};
+  tr.querySelectorAll("[data-f]").forEach(function(i){ f[i.dataset.f] = i.type === "checkbox" ? i.checked : i.value.trim(); });
+  var p = phone(f.whatsapp); if(p === null){ b.textContent = "Check number"; return; } f.whatsapp = p;
+  b.disabled = true; var r = await sb.from("agents").update(f).eq("id", tr.dataset.id);
+  b.disabled = false; b.textContent = r.error ? "Error" : "Saved"; setTimeout(function(){ b.textContent = "Save"; }, 1500);
+  if(!r.error) tr.querySelector('[data-f="whatsapp"]').value = p;
+ });
+ $("add").onclick = async function(){
+  var id = $("nid").value.trim().toLowerCase(), p = phone($("nwa").value);
+  if(!/^[a-z0-9-]{2,20}$/.test(id)) return say($("amsg"), "Link name: 2 to 20 lowercase letters or numbers.");
+  if(!$("nname").value.trim()) return say($("amsg"), "Please add the agent's name.");
+  if(p === null) return say($("amsg"), "That WhatsApp number does not look like a Singapore mobile.");
+  var r = await sb.from("agents").insert({id: id, name: $("nname").value.trim(), cea: $("ncea").value.trim(), whatsapp: p, active: true});
+  if(r.error) return say($("amsg"), r.error.message);
+  say($("amsg"), "Added. Their link: " + location.href.replace(/admin\.html.*$/, "") + "launches.html?agent=" + id + "#models", true);
+  ["nid","nname","ncea","nwa"].forEach(function(i){ $(i).value = ""; }); show();
+ };
+ $("in").onclick = async function(){ var r = await sb.auth.signInWithPassword({email: $("em").value.trim(), password: $("pw").value}); if(r.error) return say($("lmsg"), r.error.message); show(); };
+ $("up").onclick = async function(){
+  if($("pw").value.length < 8) return say($("lmsg"), "Choose a password of at least 8 characters.");
+  var r = await sb.auth.signUp({email: $("em").value.trim(), password: $("pw").value});
+  if(r.error) return say($("lmsg"), r.error.message);
+  say($("lmsg"), r.data.session ? "Account created." : "Check your email and tap the confirmation link, then come back and log in. (The link may open a blank page; that's fine.)", true); show();
+ };
+ $("reset").onclick = async function(){ var em = $("em").value.trim(); if(!em) return say($("lmsg"), "Type your email first."); var r = await sb.auth.resetPasswordForEmail(em, {redirectTo: location.href.split("#")[0]}); say($("lmsg"), r.error ? r.error.message : "If that email has an account, a reset link is on its way.", !r.error); };
+ $("out").onclick = async function(){ await sb.auth.signOut(); show(); };
+ sb.auth.onAuthStateChange(async function(ev){ if(ev === "PASSWORD_RECOVERY"){ var np = prompt("Choose a new password (at least 8 characters)"); if(np && np.length >= 8){ var r = await sb.auth.updateUser({password: np}); alert(r.error ? r.error.message : "Password changed."); } } });
+ show();
+})();
+</script>
+</body>
+</html>
