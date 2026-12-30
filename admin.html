@@ -26,6 +26,7 @@
 .adm .ok{color:#168a45}.adm .bad{color:#b42318}
 .adm .scroll{overflow-x:auto}
 .adm .scroll table{min-width:640px}
+.adm #admins button{height:36px;padding:0 12px;margin:2px 0;white-space:nowrap}
 .adm .muted{color:var(--mute);font-size:14px}
 @media(max-width:600px){.adm .row{grid-template-columns:1fr}}
 </style>
@@ -42,8 +43,17 @@
 <div><label for="em">Email</label><input id="em" type="email" autocomplete="username"></div>
 <div><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" minlength="8"></div>
 </div>
-<div class="btns"><button id="in" type="button">Log in</button><button id="up" class="ghost" type="button">Create my admin account</button><button id="reset" class="ghost" type="button">Forgot password</button></div>
+<div class="btns"><button id="in" type="button">Log in</button></div>
+<p class="muted">Forgot your password? Ask another admin to tap <b>Reset link</b> next to your email and send it to you.</p>
 <p class="msg" id="lmsg" aria-live="polite"></p>
+</section>
+
+<section class="card" id="setpw" hidden>
+<h2 style="margin:0">Choose your password</h2>
+<p class="muted" id="setpw-who"></p>
+<div class="row"><div><label for="np1">New password (at least 8 characters)</label><input id="np1" type="password" autocomplete="new-password"></div><div><label for="np2">Type it again</label><input id="np2" type="password" autocomplete="new-password"></div></div>
+<div class="btns"><button id="setpw-go" type="button">Save password</button></div>
+<p class="msg" id="pmsg" aria-live="polite"></p>
 </section>
 
 <div id="app" hidden>
@@ -57,6 +67,14 @@
 <div class="btns"><button id="add" type="button">Add agent</button></div>
 <p class="muted">A new agent's link works straight away. To show their name and CEA number inside the 3D models, ask Claude to add them to the website too.</p>
 <p class="msg" id="amsg" aria-live="polite"></p>
+</section>
+<section class="card">
+<h2 style="margin:0">Admins</h2>
+<p class="muted">People who can open this page. To add someone, type their email and tap Invite, then send them the link (it works once, within about an hour).</p>
+<div><table><thead><tr><th>Email</th><th>Since</th><th></th></tr></thead><tbody id="admins"></tbody></table></div>
+<div class="row" style="margin-top:8px"><div><label for="iem">Invite by email</label><input id="iem" type="email" placeholder="name@example.com"></div><div style="display:flex;align-items:flex-end"><button id="inv" type="button">Invite</button></div></div>
+<div id="ilink" hidden style="margin-top:14px"><label>Send this link to them</label><input id="ilink-url" readonly><div class="btns"><button id="ilink-copy" class="ghost" type="button">Copy link</button><a id="ilink-wa" class="btn" target="_blank" rel="noopener">Send on WhatsApp</a></div></div>
+<p class="msg" id="imsg" aria-live="polite"></p>
 </section>
 <section class="card">
 <h2 style="margin:0">Recent leads from agent links</h2>
@@ -77,7 +95,7 @@
  async function show(){
   var s = (await sb.auth.getSession()).data.session;
   $("login").hidden = !!s; $("app").hidden = !s; if(!s) return;
-  $("who").textContent = s.user.email;
+  $("who").textContent = s.user.email; loadAdmins();
   var r = await sb.from("agents").select("*").order("name");
   if(r.error || !r.data){ $("rows").innerHTML = '<tr><td colspan="6" class="bad">This account is not an admin.</td></tr>'; return; }
   if(!r.data.length){ var chk = await sb.rpc("am_i_admin"); if(!chk.data){ $("rows").innerHTML = '<tr><td colspan="6" class="bad">This account is not an admin.</td></tr>'; return; } }
@@ -104,16 +122,56 @@
   ["nid","nname","ncea","nwa"].forEach(function(i){ $(i).value = ""; }); show();
  };
  $("in").onclick = async function(){ var r = await sb.auth.signInWithPassword({email: $("em").value.trim(), password: $("pw").value}); if(r.error) return say($("lmsg"), r.error.message); show(); };
- $("up").onclick = async function(){
-  if($("pw").value.length < 8) return say($("lmsg"), "Choose a password of at least 8 characters.");
-  var r = await sb.auth.signUp({email: $("em").value.trim(), password: $("pw").value});
-  if(r.error) return say($("lmsg"), r.error.message);
-  say($("lmsg"), r.data.session ? "Account created." : "Check your email and tap the confirmation link, then come back and log in. (The link may open a blank page; that's fine.)", true); show();
- };
- $("reset").onclick = async function(){ var em = $("em").value.trim(); if(!em) return say($("lmsg"), "Type your email first."); var r = await sb.auth.resetPasswordForEmail(em, {redirectTo: location.href.split("#")[0]}); say($("lmsg"), r.error ? r.error.message : "If that email has an account, a reset link is on its way.", !r.error); };
  $("out").onclick = async function(){ await sb.auth.signOut(); show(); };
- sb.auth.onAuthStateChange(async function(ev){ if(ev === "PASSWORD_RECOVERY"){ var np = prompt("Choose a new password (at least 8 characters)"); if(np && np.length >= 8){ var r = await sb.auth.updateUser({password: np}); alert(r.error ? r.error.message : "Password changed."); } } });
- show();
+
+ var FN = URL_ + "/functions/v1/admins";
+ async function call(body){
+  var t = (await sb.auth.getSession()).data.session; if(!t) return {error: "Please log in again."};
+  try{ var r = await fetch(FN, {method: "POST", headers: {"Content-Type": "application/json", Authorization: "Bearer " + t.access_token, apikey: KEY}, body: JSON.stringify(body)}); return await r.json(); }
+  catch(e){ return {error: "Could not reach the server. Try again."}; }
+ }
+ function drawAdmins(list, me){
+  $("admins").innerHTML = (list || []).map(function(a){ return '<tr data-uid="' + esc(a.user_id) + '" data-em="' + esc(a.email) + '"><td>' + esc(a.email) + (a.user_id === me ? ' <span class="muted">(you)</span>' : '') + '</td><td>' + esc(new Date(a.created_at).toLocaleDateString("en-SG")) + '</td><td>' + (a.user_id === me ? '' : '<button type="button" class="ghost" data-rst>Reset link</button> <button type="button" class="ghost" data-rm>Remove</button>') + '</td></tr>'; }).join("");
+ }
+ var ME = null;
+ async function loadAdmins(){ var r = await call({action: "list"}); if(r.admins){ ME = r.me; drawAdmins(r.admins, ME); } }
+ function showLink(link, email, why){
+  $("ilink").hidden = false; $("ilink-url").value = link;
+  $("ilink-wa").href = "https://wa.me/?text=" + encodeURIComponent((why === "reset" ? "Your Avenue 88 admin password reset link (works once, within an hour): " : "You're invited to the Avenue 88 admin page. Tap this link (works once, within an hour) and choose a password: ") + link);
+  say($("imsg"), (why === "reset" ? "Reset link ready for " : "Invite ready for ") + email + ". Send it now: it expires in about an hour.", true);
+ }
+ $("inv").onclick = async function(){
+  var em = $("iem").value.trim(); if(!em) return say($("imsg"), "Type their email first.");
+  this.disabled = true; var r = await call({action: "invite", email: em}); this.disabled = false;
+  if(r.error) return say($("imsg"), r.error); drawAdmins(r.admins, ME); $("iem").value = ""; showLink(r.link, em, "invite");
+ };
+ $("admins").addEventListener("click", async function(e){
+  var tr = e.target.closest("tr"); if(!tr) return;
+  if(e.target.closest("[data-rm]")){
+   if(!confirm("Remove " + tr.dataset.em + " as an admin? They will no longer be able to open this page.")) return;
+   var r = await call({action: "remove", user_id: tr.dataset.uid}); if(r.error) return say($("imsg"), r.error); drawAdmins(r.admins, ME); say($("imsg"), "Removed " + tr.dataset.em + ".", true);
+  } else if(e.target.closest("[data-rst]")){
+   var r2 = await call({action: "reset", email: tr.dataset.em}); if(r2.error) return say($("imsg"), r2.error); showLink(r2.link, tr.dataset.em, "reset");
+  }
+ });
+ $("ilink-copy").onclick = function(){ var b = this; navigator.clipboard.writeText($("ilink-url").value).then(function(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy link"; }, 1500); }); };
+ /* arriving from an invite or reset link */
+ (async function(){
+  var q = new URLSearchParams(location.search), th = q.get("token_hash"), ty = q.get("type");
+  if(!th || (ty !== "invite" && ty !== "recovery")) return show();
+  history.replaceState(null, "", location.pathname);
+  $("login").hidden = true;
+  var v = await sb.auth.verifyOtp({token_hash: th, type: ty});
+  if(v.error){ $("login").hidden = false; return say($("lmsg"), "That link has expired or was already used. Ask an admin for a new one."); }
+  $("setpw").hidden = false; $("setpw-who").textContent = "Logged in as " + v.data.user.email + ". Choose a password so you can log in next time.";
+ })();
+ $("setpw-go").onclick = async function(){
+  var a = $("np1").value, b = $("np2").value;
+  if(a.length < 8) return say($("pmsg"), "At least 8 characters, please.");
+  if(a !== b) return say($("pmsg"), "The two passwords don't match.");
+  var r = await sb.auth.updateUser({password: a}); if(r.error) return say($("pmsg"), r.error.message);
+  $("setpw").hidden = true; show();
+ };
 })();
 </script>
 </body>
