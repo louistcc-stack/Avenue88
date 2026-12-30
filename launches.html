@@ -12,7 +12,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css?v=20261202e">
-<link rel="stylesheet" href="css/launches.css?v=20261105b">
+<link rel="stylesheet" href="css/launches.css?v=20261230">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Avenue 88 Property","url":"https://www.avenue88property.com/","telephone":"+6580830688","email":"avenue88property@gmail.com","image":"https://www.avenue88property.com/","address":{"@type":"PostalAddress","streetAddress":"3 Bishan Place, #05-01, CPF Bishan Building","postalCode":"579838","addressCountry":"SG"},"parentOrganization":{"@type":"RealEstateAgent","name":"Huttons Asia Pte Ltd"},"sameAs":["https://www.facebook.com/Avenue88Property","https://www.instagram.com/avenue88property","https://www.youtube.com/c/Avenue88Property"]}</script>
 </head>
 <body>
@@ -29,8 +29,19 @@
 <section class="page-hero tx-hero nl-hero"><div class="wrap nl-hero-grid"><div>
 <h1>LAUNCHES<span>.</span></h1>
 <p class="lead">By month, on a map, side by side.</p>
-<div class="btn-row"><a class="btn gold" href="#nl-search">Browse</a><a class="btn ghost" href="#nl-search" data-open-view="map">Map</a></div>
+<div class="btn-row"><a class="btn gold" href="#models">See in 3D</a><a class="btn ghost" href="#nl-search">Browse</a><a class="btn ghost" href="#nl-search" data-open-view="map">Map</a></div>
 </div><div class="nl-collage" aria-hidden="true"><img src="img/launches/01f112d7a2474e0683f8adfabe8ce9a0.webp" alt=""><img src="img/launches/02a030d8f3ca4ed1b2093e94e3b31115.webp" alt=""><img src="img/launches/030fee210b074a86a512f1f6cfaf62b6.webp" alt=""></div>
+</div></section>
+<section class="section" id="models"><div class="wrap">
+<div class="section-head"><p class="eyebrow">See it in 3D</p><h2>Walk the project before the showflat.</h2><p class="lead">Where every stack sits, which way it faces, and how the sun moves through the home. Tap a project to open its 3D model.</p></div>
+<div class="m3-bar">
+<input id="m3-q" type="search" placeholder="Search by project, road or district" aria-label="Search 3D projects" autocomplete="off">
+<div class="m3-chips" id="m3-chips" role="group" aria-label="Filter by region"></div>
+</div>
+<p class="m3-count" id="m3-count" aria-live="polite"></p>
+<ul class="m3-grid" id="m3-grid"></ul>
+<p class="m3-none" id="m3-none" hidden>No project matches that search.</p>
+<p class="m3-fine">3D models by Navis, a division of Huttons Asia Pte Ltd, from developers' brochures and stated assumptions. Not produced or endorsed by any developer. Facings, sunlight and availability are estimates and change without notice.</p>
 </div></section>
 <section class="section tx-search-sec" id="nl-search"><div class="wrap">
 <div class="nl-tools">
@@ -109,5 +120,5 @@
 <div class="fl"><img src="img/logo-avenue88.png" alt="Avenue 88"></div>
 <p class="legal">AVENUE 88 PROPERTY is an independent team under the umbrella of<br class="br-d"> HUTTONS ASIA PTE LTD (CEA Licence No. L3008899K)<br>3 Bishan Place #05-01 CPF Bishan Building Singapore 579838</p>
 </footer>
-<script src="js/main.js?v=20261202"></script><script src="js/launches.js?v=20261103e"></script>
+<script src="js/main.js?v=20261202"></script><script src="js/launches.js?v=20261103e"></script><script src="js/models3d.js?v=1" defer></script>
 </body></html>

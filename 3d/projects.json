@@ -1,0 +1,62 @@
+[
+ {
+  "name": "Lentor Signature",
+  "area": "Lentor Central",
+  "district": 26,
+  "region": "OCR",
+  "tenure": "99-year leasehold",
+  "units": 553,
+  "status": "Upcoming",
+  "tools": "3D model, distances and sun guide",
+  "image": "3d/img/lentor-signature.jpg",
+  "link": "3d/lentor-signature/"
+ },
+ {
+  "name": "Wynwood Grand",
+  "area": "Woodlands Drive 17",
+  "district": 25,
+  "region": "EC",
+  "tenure": "99-year leasehold",
+  "units": 430,
+  "status": "Upcoming",
+  "tools": "3D model, floor plans, guide prices and sun guide",
+  "image": "3d/img/wynwood-grand.jpg",
+  "link": "3d/wynwood-grand/"
+ },
+ {
+  "name": "One Chuan Grove",
+  "area": "Chuan Grove",
+  "district": 19,
+  "region": "OCR",
+  "tenure": "99-year leasehold",
+  "units": 1056,
+  "status": "Upcoming",
+  "tools": "3D model, facilities and sun guide",
+  "image": "3d/img/one-chuan-grove.jpg",
+  "link": "3d/one-chuan-grove/"
+ },
+ {
+  "name": "Amberwood at Holland",
+  "area": "Holland Link",
+  "district": 10,
+  "region": "CCR",
+  "tenure": "99-year leasehold",
+  "units": 212,
+  "status": "Now selling",
+  "tools": "3D model, floor plans and sun guide",
+  "image": "3d/img/amberwood.jpg",
+  "link": "3d/amberwood/"
+ },
+ {
+  "name": "Thomson Reserve",
+  "area": "Bright Hill Drive",
+  "district": 20,
+  "region": "RCR",
+  "tenure": "99-year leasehold",
+  "units": 1268,
+  "status": "Now selling",
+  "tools": "3D model, floor plans and sun guide",
+  "image": "3d/img/thomson-reserve.jpg",
+  "link": "3d/thomson-reserve/"
+ }
+]
