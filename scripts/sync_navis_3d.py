@@ -55,7 +55,7 @@ for p in projects:
     h = re.sub(r'"/engine/model\.css(\?v=[0-9a-f]+)?"', '"../engine/model.css?v=' + eng.get("model.css", "1") + '"', h)
     h = re.sub(r'<script src="[^"]*data\.js[^"]*"></script>', '<script src="data.js?v=' + (m.group(2) or "1") + '"></script>', h)
     h = re.sub(r'<script src="/engine/model\.js(\?v=[0-9a-f]+)?"></script>',
-               '<script src="../agent.js?v=1"></script><script src="../engine/model.js?v=' + eng.get("model.js", "1") + '"></script>', h)
+               '<script src="../agent.js?v=3"></script><script src="../engine/model.js?v=' + eng.get("model.js", "1") + '"></script>', h)
     h = h.replace("<head>", '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
     if '"/engine/' in h or '"/projects/' in h or "data.js" not in h: sys.exit("::error::page layout changed for " + p["name"] + "; not overwriting")
     save(slug + "/index.html", h)
@@ -71,3 +71,5 @@ for name in os.listdir(OUT):
 for name in os.listdir(os.path.join(OUT, "img")):
     if os.path.splitext(name)[0] not in keep: os.remove(os.path.join(OUT, "img", name))
 print("Synced", len(out), "projects:", ", ".join(x["name"] for x in out))
+# rebuild the plain-text project pages, the cards on launches.html, sitemap.xml and llms.txt
+import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "build_launch_pages.py")], check=True)

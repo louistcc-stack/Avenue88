@@ -26,7 +26,7 @@ jobs:
         run: python3 scripts/sync_navis_3d.py
       - name: Commit if anything changed
         run: |
-          git add -A -- 3d
+          git add -A -- 3d launches.html sitemap.xml llms.txt project-*.html
           if git diff --cached --quiet; then echo "No change on Navis."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

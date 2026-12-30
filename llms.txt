@@ -1,0 +1,26 @@
+# Avenue 88 Property
+
+> Avenue 88 Property is a team of Singapore property agents under Huttons Asia Pte Ltd (CEA Licence No. L3008899K), 3 Bishan Place #05-01, Singapore 579838. WhatsApp +65 8083 0688. We help HDB upgraders, resale buyers and sellers, and new launch buyers.
+
+## New launches with 3D models
+
+- [Amberwood at Holland](https://louistcc-stack.github.io/Avenue88/project-amberwood.html): Amberwood at Holland (CCR, District 10, Holland Link): 212 homes in 11 blocks, 99-year leasehold. Which way every stack faces, unit types and sizes, availability, nearby places and a 3D model.
+- [Lentor Signature](https://louistcc-stack.github.io/Avenue88/project-lentor-signature.html): Lentor Signature (OCR, District 26, Lentor Central): 553 homes in 3 blocks, 99-year leasehold. Which way every stack faces, unit types and sizes, nearby places and a 3D model.
+- [One Chuan Grove](https://louistcc-stack.github.io/Avenue88/project-one-chuan-grove.html): One Chuan Grove (OCR, District 19, Chuan Grove): 1,056 homes in 5 blocks, 99-year leasehold. Which way every stack faces, unit types and sizes, nearby places and a 3D model.
+- [Thomson Reserve](https://louistcc-stack.github.io/Avenue88/project-thomson-reserve.html): Thomson Reserve (RCR, District 20, Bright Hill Drive): 1,268 homes in 6 blocks, 99-year leasehold. Which way every stack faces, unit types and sizes, availability, nearby places and a 3D model.
+- [Wynwood Grand](https://louistcc-stack.github.io/Avenue88/project-wynwood-grand.html): Wynwood Grand (EC, District 25, Woodlands Drive 17): 430 homes in 14 blocks, 99-year leasehold. Which way every stack faces, unit types and sizes, nearby places and a 3D model.
+
+## Guides
+
+- [Agent links](https://louistcc-stack.github.io/Avenue88/agent-links.html)
+- [Buying Your First Resale HDB Flat in 2026: Grants, Loan Limits and the Steps in Order](https://louistcc-stack.github.io/Avenue88/first-time-resale-hdb-buyer-guide.html)
+- [HDB to Condo Upgrade in 2026: How Much Cash and CPF You Really Need](https://louistcc-stack.github.io/Avenue88/hdb-upgrade-to-condo-money-gap.html)
+- [How to Sell Your HDB Flat Faster in 2026: Pricing, Timing and Presentation](https://louistcc-stack.github.io/Avenue88/how-to-sell-hdb-flat-fast.html)
+- [How to Choose a New Launch Condo in Singapore: 6 Questions to Ask at the Showflat](https://louistcc-stack.github.io/Avenue88/new-launch-condo-showflat-questions.html)
+- [Sell HDB First or Buy Condo First? The ABSD Timing Rule Every Upgrader Should Know (2026)](https://louistcc-stack.github.io/Avenue88/sell-hdb-or-buy-condo-first-absd.html)
+
+## Tools
+
+- [Home valuation report](https://louistcc-stack.github.io/Avenue88/valuation.html)
+- [HDB upgrading calculator](https://louistcc-stack.github.io/Avenue88/hdb-upgrading.html)
+- [Octa Score for new launches](https://louistcc-stack.github.io/Avenue88/octa-score.html)
